@@ -4,381 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0a0a0a">
-<meta name="robots" content="noindex, nofollow"> <!-- pede aos buscadores para não listar o site -->
-<title>CinemaPG</title>
-<meta name="description" content="CinemaPG apresenta: NÓS. Uma estreia exclusiva, feita só para você.">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="CinemaPG">
-<meta property="og:title" content="Você foi escolhida para uma estreia exclusiva 🎬">
-<meta property="og:description" content="Reserve um tempo, pegue fones e pipoca. NÓS estreia no CinemaPG.">
-<meta property="og:url" content="https://CamposEB.github.io/cinemapg/">
-<meta property="og:image" content="https://CamposEB.github.io/cinemapg/assets/filme/poster.jpg">
-<meta property="og:image:type" content="image/jpeg">
-<meta property="og:image:width" content="1920">
-<meta property="og:image:height" content="1080">
-<meta name="twitter:card" content="summary_large_image">
-
-<!-- 📲 APP (PWA): "Adicionar à tela inicial" -->
+<title>Cinema PG — Catálogo Pucca & Garu</title>
+<meta name="description" content="Catálogo de filmes, séries, animes e doramas da Pucca e do Garu.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icones/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="CinemaPG">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="catalogo.css">
 </head>
 <body>
-  <div id="fade-black" aria-hidden="true"></div>
-
-<!-- Frase de boas-vindas / avisos (fica fora das telas para aparecer em qualquer uma) -->
-<p class="welcome" id="welcome" aria-live="polite">Que bom te ver, Yasmin. Pegue a pipoca. 🍿</p>
-
-<!-- 🎬 MOMENTO DA ESTREIA: aparece quando a contagem zera com ela no site -->
-<div class="premiere-fx" id="premiere-fx" hidden role="dialog" aria-live="assertive" aria-label="A estreia começou">
-  <div class="confetti" id="confetti" aria-hidden="true"></div>
-  <svg class="fx-thread" viewBox="0 0 340 100" aria-hidden="true">
-    <path pathLength="1" d="M-10 56 C30 36 60 76 100 56 S140 40 170 56 C195 72 215 48 195 40 C175 34 160 66 185 78 C215 90 240 46 270 58 S320 72 350 52"/>
-  </svg>
-  <p class="fx-small">CinemaPG apresenta</p>
-  <h2 class="fx-title">Chegou a hora, Yasmin.</h2>
-  <p class="fx-sub">A estreia de <b>NÓS</b> começou. 🎬</p>
-  <button class="btn btn-primary fx-btn" id="fx-go">Ver o filme</button>
-  <button class="link fx-later" id="fx-later">Agora não</button>
-</div>
-
-<!-- 1. ENTRADA: as letras se aproximam e um fio vermelho as une -->
-<section id="intro" class="screen active">
+<section id="abertura" class="screen active" aria-label="Abertura Cinema PG">
   <div class="glow"></div>
-  <h1 class="nos-logo" aria-label="NÓS">
-    <span class="letters" aria-hidden="true"><span>N</span><span>Ó</span><span>S</span></span>
-    <svg class="thread" viewBox="0 0 340 100" aria-hidden="true">
-      <path pathLength="1" d="M-10 56 C30 36 60 76 100 56 S140 40 170 56 C195 72 215 48 195 40 C175 34 160 66 185 78 C215 90 240 46 270 58 S320 72 350 52"/>
-    </svg>
-  </h1>
-  <p class="tagline">Uma história real merece uma estreia especial.</p>
-  <button class="btn btn-primary" data-go="profiles">Entrar</button>
-
-  <!-- "Pular abertura": aparece, mas não deixa pular (as mensagens ficam no script.js) -->
-  <p class="skip-msg" id="skip-msg" aria-live="polite"></p>
-  <button class="skip" id="skip">Pular abertura</button>
+  <h1 class="logo-abertura">CINEMA <span>PG</span></h1>
+  <p class="tagline">O catálogo da Pucca e do Garu.</p>
+  <button class="btn btn-primary" id="entrar">Entrar</button>
 </section>
 
-<!-- 2. SELEÇÃO DE PERFIL (fundo: assets/perfil/fundo.jpg) -->
-<section id="profiles" class="screen">
-  <span class="logo-sm brand">Cinema<b>PG</b></span>
-  <h2 class="profiles-title">Quem está assistindo?</h2>
-  <button class="profile" id="profile-yasmin" aria-label="Perfil Yasmin">
-    <span class="avatar">
-      <img src="assets/perfil/avatar.jpg" alt="" onerror="this.remove()">
-      <span class="avatar-initial">Y</span>
-    </span>
-    <span class="profile-name">Yasmin</span>
-  </button>
-</section>
-
-<!-- 3. INÍCIO: mostra o poster. Clicar nele abre os detalhes (NÃO toca o filme) -->
-<section id="home" class="screen">
-  <header class="topbar" id="topbar-home">
-    <span class="logo-sm">Cinema<b>PG</b></span>
-    <nav><button class="nav-link nav-on" type="button">Início</button></nav>
-    <span class="mini-avatar"><img src="assets/perfil/avatar.jpg" alt="" onerror="this.remove()"><b>Y</b></span>
-  </header>
-
-  <main class="home-main">
-    <h2 class="row-title">Lançamento exclusivo</h2>
-
-    <!-- POSTER (imagem: assets/filme/poster.jpg) -->
-    <button class="feature" id="feature" type="button" aria-label="Ver detalhes de NÓS">
-      <span class="feature-fallback" aria-hidden="true">NÓS</span>
-      <img class="feature-img" src="assets/filme/poster.jpg" alt="" onerror="this.remove()">
-      <span class="feature-shade"></span>
-      <span class="feature-badge">LANÇAMENTO EXCLUSIVO</span>
-      <span class="feature-bottom">
-        <span class="top1 top1-sm">
-          <span class="top1-box"><small>TOP</small><b>1</b></span>
-          <span class="top1-text"><em>EM ALTA</em> · O mais assistido</span>
-        </span>
-        <span class="feature-chip" id="feature-chip">▶ Disponível agora</span>
-      </span>
-      <span class="feature-cta" aria-hidden="true">ⓘ Ver detalhes</span>
-      <span class="feature-bar" id="feat-bar" hidden><span id="feat-bar-fill"></span></span>
+<section id="perfis" class="screen" aria-label="Quem está assistindo">
+  <span class="brand">CINEMA <b>PG</b></span>
+  <h2>Quem está assistindo?</h2>
+  <div class="profiles">
+    <button class="profile" data-profile="Pucca">
+      <span class="avatar"><img src="assets/perfil/avatar.jpg" alt="" onerror="this.remove()"><span>P</span></span>
+      <span>Pucca</span>
     </button>
-
-    <div class="feature-info">
-      <p class="feature-title">NÓS</p>
-      <p class="feature-meta">2026 · Documentário · Uma história real</p>
-      <p class="feature-match">Combina 100% com você</p>
-    </div>
-
-    <button class="install" id="install" type="button" hidden>📲 Instalar o CinemaPG no celular</button>
-
-    <p class="foot">CinemaPG · Uma plataforma feita só para você.</p>
-  </main>
+    <button class="profile" data-profile="Garu">
+      <span class="avatar avatar-garu"><span>G</span></span>
+      <span>Garu</span>
+    </button>
+  </div>
+  <p class="hint">Sem senha: toque no perfil e entre.</p>
 </section>
 
-<!-- 4. DETALHES DO FILME (capas: assets/catalogo/capa1.jpg, capa2.jpg...) -->
-<section id="catalog" class="screen">
-  <header class="topbar" id="topbar">
-    <button class="logo-sm logo-btn" type="button" data-home aria-label="Voltar ao início">Cinema<b>PG</b></button>
-    <nav><button class="nav-link nav-on" type="button" data-home>← Início</button></nav>
-    <span class="mini-avatar"><img src="assets/perfil/avatar.jpg" alt="" onerror="this.remove()"><b>Y</b></span>
+<main id="app" class="screen app">
+  <header class="topbar">
+    <button class="brand brand-btn" id="trocar-perfil" title="Trocar de perfil">CINEMA <b>PG</b></button>
+    <nav class="tabs" id="tabs" aria-label="Tipos">
+      <button data-tipo="Todos" class="on">Início</button>
+      <button data-tipo="Filme">Filmes</button>
+      <button data-tipo="Série">Séries</button>
+      <button data-tipo="Anime">Animes</button>
+      <button data-tipo="Dorama">Doramas</button>
+    </nav>
+    <div class="top-actions">
+      <input id="busca" type="search" placeholder="Buscar título…" aria-label="Buscar título">
+      <select id="filtro-plataforma" aria-label="Filtrar por plataforma"><option value="">Plataformas</option></select>
+      <button class="btn btn-small" id="novo">+ Título</button>
+      <span class="mini-profile" id="mini-profile" title="Perfil atual"></span>
+    </div>
   </header>
 
-  <div class="hero">
-    <div class="hero-bg">
-      <div class="slides" id="slides"></div> <!-- capas que se alternam (criadas pelo script.js) -->
-      <div class="hero-shade"></div>
-    </div>
-    <div class="hero-content">
-      <p class="badge">LANÇAMENTO EXCLUSIVO</p>
-      <h2 class="hero-title">NÓS</h2>
-
-      <!-- SELO TOP 1 (edite o texto) -->
-      <div class="top1">
-        <span class="top1-box"><small>TOP</small><b>1</b></span>
-        <span class="top1-text"><em>EM ALTA</em> · O mais assistido</span>
-      </div>
-      <p class="meta">2026 · Documentário · Uma história real</p>
-
-      <!-- ✏️ SELOS: edite os textos como quiser -->
-      <div class="tags">
-        <span class="tag tag-rating" title="Pucca e Garu">PG</span>
-        <span class="tag tag-match">Combina 100% com você</span>
-        <span class="tag tag-box">ULTRA FULL MEGA HD</span>
-      </div>
-
-      <p class="desc">Uma coleção de lembranças, pequenos detalhes e momentos que merecem ser guardados para sempre.</p>
-      <p class="contains"><b>Contém:</b> saudade e muita fofura.</p>
-
-      <!-- FECHADURA: contagem regressiva até a estreia (data no script.js, RELEASE_AT) -->
-      <div class="premiere" id="premiere" hidden>
-        <p class="pm-title">Estreia em</p>
-        <div class="pm-grid">
-          <div><b id="pm-d">0</b><span>dias</span></div>
-          <div><b id="pm-h">00</b><span>horas</span></div>
-          <div><b id="pm-m">00</b><span>min</span></div>
-          <div><b id="pm-s">00</b><span>seg</span></div>
-        </div>
-      </div>
-
-      <div class="actions">
-        <button class="btn btn-primary" id="btn-watch">▶ Assistir agora</button>
-        <button class="btn btn-ghost" id="btn-teaser" hidden>▶ Assistir teaser</button>
-        <button class="btn btn-ghost" id="btn-fav" aria-pressed="false"><span class="heart">♡</span> Meu filme favorito!</button>
-        <button class="btn btn-ghost" id="btn-extras" hidden>✨ Extras</button>
-        <button class="btn btn-ghost" id="btn-rewatch" hidden>↺ Assistir de novo</button>
-        <span class="watched-chip" id="watched-chip" hidden>✓ Assistido</span>
-      </div>
-
-      <!-- Continuar assistindo (só aparece se ela parou no meio) -->
-      <div class="resume" id="resume" hidden>
-        <div class="bar"><span id="resume-bar"></span></div>
-        <p><span id="resume-label"></span> · <button class="link" id="btn-restart">Começar do início</button></p>
+  <section class="hero">
+    <img src="assets/catalogo/capa.jpg" alt="" onerror="this.src='assets/filme/poster.jpg'">
+    <div class="hero-text">
+      <p class="kicker">Pucca & Garu apresentam</p>
+      <h2>Nosso catálogo</h2>
+      <p id="hero-resumo">Filmes, séries, animes e doramas, com status e a nota dos dois.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" id="importar-abrir">Importar da planilha</button>
+        <button class="btn btn-ghost" id="exportar">Exportar dados</button>
       </div>
     </div>
-  </div>
-
-  <!-- LINHA ENTRE PARANÁ E RIO: o fio vermelho se desenha quando ela rola até aqui -->
-  <section class="distance" id="distance">
-    <svg class="map" viewBox="0 0 600 260" role="img" aria-label="Um fio vermelho ligando o Paraná ao Rio de Janeiro">
-      <path id="route" class="route" pathLength="1" d="M120 170 C160 120 210 210 260 160 C300 160 340 150 345 125 C350 95 290 95 285 125 C282 150 330 175 360 160 C400 140 430 100 480 95"/>
-      <circle class="ring" cx="120" cy="170" r="6"/><circle class="city" cx="120" cy="170" r="6"/>
-      <circle class="ring r2" cx="480" cy="95" r="6"/><circle class="city" cx="480" cy="95" r="6"/>
-      <text x="120" y="208" text-anchor="middle">Paraná</text>
-      <text x="480" y="68" text-anchor="middle">Rio de Janeiro</text>
-      <circle class="spark" r="4"><animateMotion dur="5s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#route"/></animateMotion></circle>
-    </svg>
-    <p class="distance-text">A distância nunca será o final da história.</p>
   </section>
 
-  <!-- ELENCO E EQUIPE ✏️ edite os nomes -->
-  <section class="details">
-    <h3 class="details-title">Elenco e equipe</h3>
-    <dl class="grid">
-      <div><dt>Estrelando</dt><dd>Pucca</dd></div>
-      <div><dt>Direção</dt><dd>Garu</dd></div>
-      <div><dt>Gênero</dt><dd>Documentário, nostalgia, uma história real</dd></div>
-      <div><dt>Este filme é</dt><dd>Fofo, nostálgico, emocionante</dd></div>
-      <div><dt>Locações</dt><dd>Paraná e Bahia</dd></div>
-      <div><dt>Trilha sonora</dt><dd>Photograph e Drunk Text</dd></div>
-      <div><dt>Disponível em</dt><dd>Celular e PC</dd></div>
-      <div><dt>Áudio</dt><dd>Português</dd></div>
-      <div><dt>Baseado em</dt><dd>Fatos reais</dd></div>
-      <div><dt>Classificação</dt><dd>PG: Pucca e Garu</dd></div>
-      <div><dt>Crítica</dt><dd>100000000000/10</dd></div>
-      <div><dt>Estreia</dt><dd id="release-text">2026</dd></div>
-      <div><dt>Produção</dt><dd>CinemaPG</dd></div>
-    </dl>
-    <p class="foot">CinemaPG · Uma plataforma feita só para você.</p>
-  </section>
-</section>
+  <section class="dashboard" id="dashboard" aria-label="Totais por tipo"></section>
+  <div id="fileiras"></div>
+  <p class="empty" id="vazio" hidden>Nenhum título por aqui ainda. Use “Importar da planilha” ou “+ Título” para começar.</p>
+  <footer>Dados salvos neste aparelho (navegador). Exporte para fazer backup ou levar para outro aparelho.</footer>
+</main>
 
-<!-- TEASER (vídeo: assets/video/teaser.mp4) — só aparece enquanto o filme está trancado -->
-<section id="teaser" class="screen">
-  <video id="tv" playsinline></video>
-  <button class="back" id="tz-back" aria-label="Voltar aos detalhes">← Voltar</button>
-  <div class="tz-bar"><span id="tz-prog"></span></div>
-  <div class="endcard" id="tz-end" hidden>
-    <p class="end-title">Isso foi só um aperitivo.</p>
-    <p class="end-thanks" id="tz-when"></p>
-    <div class="end-actions">
-      <button class="btn btn-ghost" id="tz-replay">↺ Ver de novo</button>
-      <button class="btn btn-primary" id="tz-close">Voltar</button>
+<dialog id="detalhe" class="modal"></dialog>
+
+<dialog id="editor" class="modal">
+  <form id="form" method="dialog">
+    <h3 id="editor-titulo">Novo título</h3>
+    <input type="hidden" name="id">
+    <label>Título <input name="titulo" required></label>
+    <div class="grid2">
+      <label>Tipo <select name="tipo"><option>Filme</option><option>Série</option><option>Anime</option><option>Dorama</option></select></label>
+      <label>Status <select name="status"><option>Não Iniciado</option><option>Assistindo</option><option>Concluído</option><option>Pausado</option><option>Cancelado</option></select></label>
+      <label>Gênero <input name="genero"></label>
+      <label>Gênero 2 <input name="genero2"></label>
+      <label>Temporada <input name="temporada" placeholder="Ex.: T:3 EP 2"></label>
+      <label>Plataforma <input name="plataforma" placeholder="Netflix, Prime Video…"></label>
+      <label>Nota Pucca <input name="notaPucca" inputmode="decimal" placeholder="0 a 5"></label>
+      <label>Nota Garu <input name="notaGaru" inputmode="decimal" placeholder="0 a 5"></label>
+      <label>Data de conclusão <input name="data" placeholder="dd/mm/aaaa ou NUNCA"></label>
+      <label>Poster (URL, opcional) <input name="poster" placeholder="https://…"></label>
     </div>
-  </div>
-</section>
-
-<!-- AVISO ANTES DO PLAY -->
-<section id="notice" class="screen">
-  <p class="notice-icon">🎧</p>
-  <p class="notice-title">Para a melhor experiência:</p>
-  <p class="notice-main">use fones e deixe o volume alto.</p>
-  <button class="btn btn-primary" id="btn-ready">Estou pronta</button>
-</section>
-
-<!-- ABERTURA DO FILME: "CinemaPG apresenta" (alguns segundos antes do play) -->
-<section id="presents" class="screen" aria-label="CinemaPG apresenta NÓS">
-  <p class="pr-line">Cinema<b>PG</b> apresenta</p>
-  <p class="pr-title" aria-hidden="true">NÓS</p>
-  <svg class="pr-thread" viewBox="0 0 340 20" aria-hidden="true">
-    <path pathLength="1" d="M0 10 C40 -2 70 22 110 10 S170 -2 210 10 S280 22 340 10"/>
-  </svg>
-  <p class="pr-sub">Uma história real</p>
-</section>
-
-<!-- 5. PLAYER (vídeo: assets/video/nos.mp4 · imagem antes do play: assets/filme/poster.jpg) -->
-<section id="player" class="screen">
-  <video id="video" playsinline preload="metadata"></video>
-
-  <!-- Exibido quando o vídeo ainda não existe -->
-  <div id="soon" class="soon" hidden>
-    <p class="logo-plain">NÓS</p>
-    <p>A estreia está sendo preparada.</p>
-    <p class="soon-sub">Volte em breve. Vai valer a espera.</p>
-  </div>
-
-  <button class="back" id="btn-back" aria-label="Voltar aos detalhes">← Voltar</button>
-  <button class="big-play" id="big-play" aria-label="Reproduzir">▶</button>
-  <div class="player-spinner" id="player-spinner" hidden aria-label="Carregando vídeo"></div>
-  <div class="pause-card" id="pause-card" hidden>
-    <p>Pausado</p>
-    <button class="btn btn-primary" id="pause-resume">▶ Continuar</button>
-  </div>
-  <div class="offline-card" id="offline-card" hidden>
-    <p>Sem conexão com a internet</p>
-    <p>Reconecte-se para continuar assistindo.</p>
-  </div>
-  <span class="seek-preview" id="seek-preview" hidden>0:00</span>
-  <div class="skip-controls" aria-label="Avançar ou voltar">
-    <button id="seek-back" aria-label="Voltar 10 segundos">−10 s</button>
-    <button id="seek-forward" aria-label="Avançar 10 segundos">+10 s</button>
-  </div>
-
-  <div class="controls" id="controls">
-    <input type="range" id="seek" min="0" max="1000" value="0" aria-label="Progresso">
-    <div class="row">
-      <button id="c-play" aria-label="Play/Pausa">▶</button>
-      <button id="c-mute" aria-label="Mudo">🔊</button>
-      <input type="range" id="vol" min="0" max="1" step="0.05" value="1" aria-label="Volume">
-      <span id="time">0:00 / 0:00</span>
+    <div class="modal-btns">
+      <button type="button" class="btn btn-danger" id="excluir" hidden>Excluir</button>
       <span class="spacer"></span>
-      <button id="c-full" aria-label="Tela cheia">⛶</button>
+      <button type="button" class="btn btn-ghost" id="cancelar">Cancelar</button>
+      <button class="btn btn-primary" value="salvar">Salvar</button>
     </div>
+  </form>
+</dialog>
+
+<dialog id="importar" class="modal">
+  <h3>Importar da planilha CinemaPG</h3>
+  <p>Na planilha, aba <b>Lista</b>, selecione as colunas <b>A até L</b> (com ou sem cabeçalho), copie e cole aqui. Também aceita CSV/TSV exportado. Colunas: Título, Tipo, Gênero, Gênero2, Status, Temporada, Nota Pucca, AvaliaçãoP, Nota Garu, AvaliaçãoG, Plataforma, Data de conclusão.</p>
+  <textarea id="colar" rows="9" placeholder="Cole aqui as linhas copiadas da planilha…"></textarea>
+  <p class="hint" id="importar-msg"></p>
+  <div class="modal-btns">
+    <label class="btn btn-ghost file-btn">Arquivo CSV/TSV <input type="file" id="arquivo" accept=".csv,.tsv,.txt" hidden></label>
+    <span class="spacer"></span>
+    <button class="btn btn-ghost" id="importar-cancelar">Cancelar</button>
+    <button class="btn btn-primary" id="importar-confirmar">Importar</button>
   </div>
+</dialog>
 
-</section>
-
-<!-- Pós-filme: créditos → fim → carta → ingresso → tela final -->
-<section id="credits" class="screen postfilm" aria-label="Créditos">
-  <div class="postfilm-glow"></div>
-  <div class="credits-roll" id="credits-roll" aria-live="polite">
-    <p class="postfilm-kicker">CinemaPG · NÓS</p>
-    <h2 class="postfilm-title">Créditos</h2>
-    <div class="credits-list" id="credits-list"></div>
-  </div>
-  <button class="btn btn-primary postfilm-next" id="credits-next">Continuar</button>
-  <button class="btn btn-ghost credits-skip" id="credits-skip" hidden>Pular créditos</button>
-  <button class="btn btn-ghost postfilm-exit" type="button" data-postfilm-back>Sair</button>
-</section>
-
-<section id="ending" class="screen postfilm" aria-label="Fim">
-  <div class="postfilm-glow"></div>
-  <svg class="ending-thread" viewBox="0 0 340 20" aria-hidden="true">
-    <path pathLength="1" d="M0 10 C40 -2 70 22 110 10 S170 -2 210 10 S280 22 340 10"/>
-  </svg>
-  <p class="postfilm-kicker">NÓS</p>
-  <h2 class="postfilm-title ending-title">Fim… ou será só o começo?</h2>
-  <button class="btn btn-primary postfilm-next" id="ending-next">Abrir a carta</button>
-  <button class="btn btn-ghost postfilm-exit" type="button" data-postfilm-back>Sair</button>
-</section>
-
-<section id="letter" class="screen postfilm" aria-label="Carta para Yasmin">
-  <article class="letter-card">
-    <p class="letter-kicker">Para Yasmin · Com todo o carinho</p>
-    <div class="letter-copy" id="letter-copy">
-      <p>Yasmin,</p>
-      <p>Se você chegou até aqui, é porque assistiu tudo. Obrigado por isso.</p>
-      <p>Eu só queria que você soubesse que eu penso MT em vc, cada uma das fotos é um pedaço seu que você me permitiu fazer parte, e eu guardei todas com muito cuidado e carinho.</p>
-      <p>Quando eu olho para a sua história, eu vejo uma menina que cresceu, enfrentou muitas coisas, e mesmo assim continuou sendo gentil, meiga e boa. Isso não é pouca coisa. Muita gente endurece no caminho, e você sempre foi tão gentil.</p>
-      <p>Apesar da distância q há, ela nunca foi capaz de diminuir oq vc significa para mim. Você faz parte dos meus dias, e eu sou muito grato por isso.</p>
-      <p>Eu não fiz este filme por causa de uma data. Quis fazer num dia comum, justamente para vc ver q não preciso de motivo para lembrar de você. Eu lembro sempre.</p>
-      <p>Se um dia você duvidar do quanto é especial, volte aqui e assista de novo.</p>
-      <p>Com todo o carinho do mundo,<br>Garu 💛</p>
-    </div>
-  </article>
-  <button class="btn btn-primary postfilm-next" id="letter-next">Ver ingresso</button>
-  <button class="btn btn-ghost postfilm-exit" type="button" data-postfilm-back>Sair</button>
-</section>
-
-<section id="ticket" class="screen postfilm" aria-label="Ingresso especial">
-  <article class="cinema-ticket">
-    <div class="ticket-main">
-      <p class="ticket-brand">Cinema<b>PG</b></p>
-      <p class="ticket-kicker">Ingresso especial</p>
-      <h2>NÓS</h2>
-      <p>Uma história real</p>
-    </div>
-    <div class="ticket-side">
-      <span>FILME</span>
-      <b>NÓS</b>
-      <span>PARANÁ ↔ RIO</span>
-      <strong>ADMIT ONE</strong>
-      <span>2026 · Y + G</span>
-    </div>
-  </article>
-  <div class="ticket-actions">
-    <button class="btn btn-ghost" id="ticket-back" type="button">← Voltar</button>
-    <button class="btn btn-primary postfilm-next" id="ticket-next">Final</button>
-  </div>
-  <button class="btn btn-ghost postfilm-exit" type="button" data-postfilm-back>Sair</button>
-</section>
-
-<section id="final" class="screen postfilm" aria-label="Final de NÓS">
-  <div class="postfilm-glow"></div>
-  <p class="postfilm-kicker">CinemaPG</p>
-  <h2 class="postfilm-title ending-title">Obrigado por assistir,<br>Yasmin.</h2>
-  <svg class="ending-thread final-thread" viewBox="0 0 340 20" aria-hidden="true">
-    <path pathLength="1" d="M0 10 C40 -2 70 22 110 10 S170 -2 210 10 S280 22 340 10"/>
-  </svg>
-  <div class="reactions" aria-label="Como você se sentiu?">
-    <button type="button" data-reaction="❤️" aria-label="Amei">❤️</button>
-    <button type="button" data-reaction="😭" aria-label="Emocionou">😭</button>
-    <button type="button" data-reaction="😍" aria-label="Apaixonante">😍</button>
-  </div>
-  <label class="final-message-write" for="final-message">Deixe uma mensagem para mim</label>
-  <textarea id="final-message" maxlength="280" rows="3" placeholder="Escreva aqui..."></textarea>
-  <button class="btn btn-primary" id="final-send" type="button">Enviar reação pelo WhatsApp</button>
-  <div class="final-actions">
-    <button class="btn btn-ghost" id="final-replay">↺ Assistir de novo</button>
-    <button class="btn btn-ghost" id="final-extras">✨ Ver extras</button>
-    <button class="btn btn-primary" id="final-back">Voltar aos detalhes</button>
-  </div>
-  <button class="btn btn-ghost postfilm-exit" type="button" data-postfilm-back>Sair</button>
-</section>
-
-<script src="script.js"></script>
-<script src="finale.js"></script>
+<script src="dados.js"></script>
+<script src="catalogo.js"></script>
 </body>
 </html>
