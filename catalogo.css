@@ -2,7 +2,8 @@
 .screen{display:none;min-height:100dvh}.screen.active{display:block}
 #abertura,#perfis{display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px;position:relative;overflow:hidden}
 #abertura.active,#perfis.active{display:flex}
-.glow{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 40%,rgba(229,9,20,.35),transparent 70%)}
+.glow{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 50% at 50% 40%,rgba(229,9,20,.35),transparent 70%)}
+#entrar{position:relative;z-index:1}
 .logo-abertura{font-size:clamp(44px,11vw,110px);letter-spacing:.04em;margin:0;position:relative;animation:zoom 1.2s ease both}
 .logo-abertura span,.brand b{color:#e50914}
 @keyframes zoom{from{transform:scale(1.25);opacity:0}to{transform:scale(1);opacity:1}}
