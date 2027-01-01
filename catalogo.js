@@ -2,7 +2,7 @@
 const $ = (s) => document.querySelector(s);
 const KEY = "cinemapg-catalogo-v1";
 const STATUS = ["Assistindo", "Concluído", "Pausado", "Não Iniciado", "Cancelado"];
-const ROTULOS = { "Assistindo": "⌛ Assistindo", "Concluído": "✅ Concluídos", "Pausado": "⏸ Pausados", "Não Iniciado": "❌ Não iniciados", "Cancelado": "Cancelados" };
+const ROTULOS = { "Assistindo": "Continuar assistindo", "Concluído": "Concluídos", "Pausado": "Pausados", "Não Iniciado": "Não iniciados", "Cancelado": "Cancelados" };
 let perfil = localStorage.getItem(KEY + "-perfil") || "";
 let tipoAtivo = "Todos";
 let itens = carregar();
@@ -86,10 +86,52 @@ document.querySelectorAll(".profile").forEach((b) => b.onclick = () => {
   localStorage.setItem(KEY + "-perfil", perfil);
   const foto = perfil === "Pucca" ? "assets/perfil/avatar.jpg" : "assets/perfil/garu.svg";
   $("#mini-profile").innerHTML = `<img src="${foto}" alt="">`;
-  $("#mini-profile").title = "Perfil: " + perfil + " (toque em CINEMA PG para trocar)";
+  $("#mini-profile").title = "Perfil: " + perfil;
+  $("#perfil-menu-nome").textContent = perfil;
+  fecharMenu();
   render(); mostrar("app");
 });
-$("#trocar-perfil").onclick = () => mostrar("perfis");
+$("#trocar-perfil").onclick = () => { fecharMenu(); mostrar("perfis"); };
+$("#logo-inicio").onclick = () => {
+  tipoAtivo = "Todos";
+  document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tipo === "Todos"));
+  render(); window.scrollTo({ top: 0, behavior: semMovimento ? "auto" : "smooth" });
+};
+
+/* Topo transparente sobre o hero, sólido ao rolar */
+const topbar = $("#topbar");
+addEventListener("scroll", () => topbar.classList.toggle("rolou", scrollY > 24), { passive: true });
+
+/* Busca que expande a partir do ícone */
+const buscaBox = $("#busca-box");
+function abrirBusca() {
+  buscaBox.classList.add("aberta"); topbar.classList.add("busca-aberta");
+  $("#busca-abrir").setAttribute("aria-expanded", "true");
+  $("#busca").focus();
+}
+function fecharBusca() {
+  buscaBox.classList.remove("aberta"); topbar.classList.remove("busca-aberta");
+  $("#busca-abrir").setAttribute("aria-expanded", "false");
+  if ($("#busca").value) { $("#busca").value = ""; render(); }
+}
+$("#busca-abrir").onclick = () => buscaBox.classList.contains("aberta") ? $("#busca").focus() : abrirBusca();
+$("#busca-fechar").onclick = fecharBusca;
+$("#busca").addEventListener("keydown", (e) => { if (e.key === "Escape") fecharBusca(); });
+
+/* Menu do perfil: trocar de perfil, importar, exportar, filtro */
+function fecharMenu() {
+  $("#perfil-menu").hidden = true;
+  topbar.classList.remove("menu-aberto");
+  $("#mini-profile").setAttribute("aria-expanded", "false");
+}
+$("#mini-profile").onclick = (e) => {
+  e.stopPropagation();
+  const abrir = $("#perfil-menu").hidden;
+  $("#perfil-menu").hidden = !abrir;
+  topbar.classList.toggle("menu-aberto", abrir);
+  $("#mini-profile").setAttribute("aria-expanded", String(abrir));
+};
+document.addEventListener("click", (e) => { if (!e.target.closest(".perfil-menu-box")) fecharMenu(); });
 
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tipo]"); if (!b) return;
@@ -112,16 +154,15 @@ function filtrados() {
 function render() {
   const plats = [...new Set(itens.map((i) => i.plataforma).filter(Boolean))].sort();
   const sel = $("#filtro-plataforma"), atual = sel.value;
-  sel.innerHTML = '<option value="">Plataformas</option>' + plats.map((p) => `<option ${p === atual ? "selected" : ""}>${esc(p)}</option>`).join("");
+  sel.innerHTML = '<option value="">Todas</option>' + plats.map((p) => `<option ${p === atual ? "selected" : ""}>${esc(p)}</option>`).join("");
 
   const tipos = ["Filme", "Série", "Anime", "Dorama"];
   $("#dashboard").innerHTML =
-    tipos.map((t) => `<div class="stat"><b>${itens.filter((i) => i.tipo === t).length}</b><span>${t === "Filme" ? "Filmes" : t + "s"}</span></div>`).join("") +
-    `<div class="stat"><b>${itens.length}</b><span>Total</span></div>` +
-    `<div class="stat"><b>${itens.filter((i) => i.status === "Concluído").length}</b><span>Concluídos</span></div>`;
-  $("#hero-resumo").textContent = itens.length
-    ? `${itens.length} títulos no catálogo de vocês, com status e a nota dos dois. Perfil atual: ${perfil}.`
-    : "Filmes, séries, animes e doramas, com status e a nota dos dois.";
+    tipos.map((t) => `<span class="stat"><b>${itens.filter((i) => i.tipo === t).length}</b>${t === "Filme" ? "Filmes" : t + "s"}</span>`).join("") +
+    `<span class="stat"><b>${itens.length}</b>Total</span>` +
+    `<span class="stat"><b>${itens.filter((i) => i.status === "Concluído").length}</b>Concluídos</span>`;
+  document.body.classList.toggle("buscando", Boolean($("#busca").value.trim()));
+  renderHero();
 
   const lista = filtrados();
   $("#vazio").hidden = lista.length > 0;
@@ -134,17 +175,62 @@ function render() {
   completarPosters(lista);
 }
 
+function notaCurta(v) { return num(v) === null ? "sem nota" : "★ " + String(v).replace(".", ","); }
 function card(i) {
   const poster = i.poster
     ? `<div class="poster"><img src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(i.titulo.slice(0, 2).toUpperCase())}'"></div>`
     : `<div class="poster">${esc(i.titulo.slice(0, 2).toUpperCase())}</div>`;
-  return `<button class="card" data-id="${i.id}">${poster}<div class="card-body">
-    <b>${esc(i.titulo)}</b>
-    <div class="meta">${esc(i.tipo)}${i.plataforma ? " · " + esc(i.plataforma) : ""}${i.temporada ? " · " + esc(i.temporada) : ""}</div>
-    <div class="notas">
-      <span class="${perfil === "Pucca" ? "destaque" : ""}">Pucca: ${estrelas(i.notaPucca)}</span><br>
-      <span class="${perfil === "Garu" ? "destaque" : ""}">Garu: ${estrelas(i.notaGaru)}</span>
-    </div></div></button>`;
+  return `<button class="card" data-id="${i.id}" aria-label="${esc(i.titulo)}">${poster}
+    <span class="card-info">
+      <b>${esc(i.titulo)}</b>
+      <span class="meta">${esc(i.tipo)}${i.plataforma ? " · " + esc(i.plataforma) : ""}${i.temporada ? " · " + esc(i.temporada) : ""}</span>
+      <span class="notas"><span class="${perfil === "Pucca" ? "destaque" : ""}">Pucca ${notaCurta(i.notaPucca)}</span> · <span class="${perfil === "Garu" ? "destaque" : ""}">Garu ${notaCurta(i.notaGaru)}</span></span>
+    </span></button>`;
+}
+
+const ICONE_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg>';
+const ICONE_INFO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.2 8h2.4v8h-2.4Zm0-4h2.4v2.4h-2.4Z"/></svg>';
+
+/* Hero estilo Netflix: destaque é o que estão assistindo, senão a melhor nota dos dois */
+function destaque() {
+  const doTipo = itens.filter((i) => tipoAtivo === "Todos" || i.tipo === tipoAtivo);
+  const assistindo = doTipo.find((i) => i.status === "Assistindo" && i.poster);
+  if (assistindo) return assistindo;
+  const media = (i) => { const a = num(i.notaPucca), b = num(i.notaGaru); return a === null && b === null ? -1 : ((a || 0) + (b || 0)) / ((a !== null) + (b !== null)); };
+  return doTipo.filter((i) => i.poster).sort((x, y) => media(y) - media(x))[0] || doTipo[0] || null;
+}
+function fundoGrande(i) {
+  return i && i.poster ? i.poster.replace("/w500/", "/w780/") : "assets/catalogo/capa.jpg";
+}
+function renderHero() {
+  const i = destaque();
+  const hero = $("#hero");
+  if (!i) {
+    hero.innerHTML = `<img class="hero-bg" src="assets/catalogo/capa.jpg" alt="" onerror="this.remove()">
+      <div class="hero-text"><p class="hero-kicker"><b>P</b> Pucca &amp; Garu</p>
+      <h2>Nosso catálogo</h2>
+      <p class="hero-desc">Filmes, séries, animes e doramas, com status e a nota dos dois.</p></div>`;
+    return;
+  }
+  const generos = [i.genero, i.genero2].filter(Boolean).join(" · ");
+  hero.innerHTML = `
+    <img class="hero-bg" src="${esc(fundoGrande(i))}" alt="" onerror="this.onerror=null;this.src='assets/catalogo/capa.jpg'">
+    <div class="hero-text">
+      <p class="hero-kicker"><b>P</b> Pucca &amp; Garu</p>
+      <h2>${esc(i.titulo)}</h2>
+      <p class="hero-meta">
+        ${i.status === "Assistindo" ? '<span class="match">Continuar assistindo</span>' : `<span class="match">${esc(ROTULOS[i.status] || i.status)}</span>`}
+        <span>${esc(i.tipo)}</span>
+        ${i.plataforma ? `<span class="tag">${esc(i.plataforma)}</span>` : ""}
+        ${i.temporada ? `<span>${esc(i.temporada)}</span>` : ""}
+      </p>
+      ${generos ? `<p class="hero-desc">${esc(generos)}. Nota da Pucca ${estrelas(i.notaPucca)} e do Garu ${estrelas(i.notaGaru)}.</p>` : ""}
+      <div class="hero-btns">
+        <a class="btn btn-play" target="_blank" rel="noopener" href="${linkPlataforma(i)}">${ICONE_PLAY} Assistir</a>
+        <button class="btn btn-info" id="hero-info">${ICONE_INFO} Mais informações</button>
+      </div>
+    </div>`;
+  hero.querySelector("#hero-info").onclick = () => detalhe(i.id);
 }
 
 function linkPlataforma(i) {
@@ -161,30 +247,47 @@ function detalhe(id) {
   const i = itens.find((x) => x.id === id); if (!i) return;
   const d = $("#detalhe");
   d.innerHTML = `
-    ${i.poster ? `<img class="detalhe-poster" src="${esc(i.poster)}" alt="">` : ""}
-    <h3 style="font-size:28px;margin:14px 0 4px">${esc(i.titulo)}</h3>
-    <div class="chips">
-      <span class="chip">${esc(i.tipo)}</span><span class="chip">${ROTULOS[i.status] || esc(i.status)}</span>
-      ${i.genero ? `<span class="chip">${esc(i.genero)}</span>` : ""}${i.genero2 ? `<span class="chip">${esc(i.genero2)}</span>` : ""}
-      ${i.plataforma ? `<span class="chip">${esc(i.plataforma)}</span>` : ""}
-      ${i.temporada ? `<span class="chip">${esc(i.temporada)}</span>` : ""}
-      ${i.data ? `<span class="chip">Concluído em: ${esc(i.data)}</span>` : ""}
+    <div class="detalhe-topo">
+      <img src="${esc(fundoGrande(i))}" alt="" onerror="this.onerror=null;this.src='assets/catalogo/capa.jpg'">
+      <button class="icon-btn detalhe-fechar" id="d-fechar" aria-label="Fechar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg>
+      </button>
+      <div class="detalhe-topo-texto">
+        <h3>${esc(i.titulo)}</h3>
+        <div class="hero-btns">
+          <a class="btn btn-play" target="_blank" rel="noopener" href="${linkPlataforma(i)}">${ICONE_PLAY} Assistir${i.plataforma ? " no " + esc(i.plataforma) : ""}</a>
+          <a class="btn btn-info" target="_blank" rel="noopener" href="https://rave.io/">Assistir juntos no Rave</a>
+        </div>
+      </div>
     </div>
-    <p class="${perfil === "Pucca" ? "notas" : ""}">Pucca: <b>${estrelas(i.notaPucca)}</b><br>Garu: <b>${estrelas(i.notaGaru)}</b></p>
-    <div class="modal-btns">
-      <a class="btn btn-primary" style="text-decoration:none" target="_blank" rel="noopener" href="${linkPlataforma(i)}">▶ Assistir${i.plataforma ? " no " + esc(i.plataforma) : ""}</a>
-      <a class="btn btn-ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://rave.io/">Assistir juntos no Rave</a>
-      <span class="spacer"></span>
-      <button class="btn btn-ghost" id="d-editar">Editar</button>
-      <button class="btn btn-ghost" id="d-fechar">Fechar</button>
-    </div>
-    <p class="hint">O botão do Rave abre o app/site; a sala é criada lá dentro, o Rave não permite criar sala por site externo.</p>`;
+    <div class="modal-corpo">
+      <p class="detalhe-meta">
+        <span class="match">${esc(ROTULOS[i.status] || i.status)}</span>
+        <span>${esc(i.tipo)}</span>
+        ${i.plataforma ? `<span class="tag">${esc(i.plataforma)}</span>` : ""}
+        ${i.temporada ? `<span>${esc(i.temporada)}</span>` : ""}
+        ${i.data ? `<span>Concluído em: ${esc(i.data)}</span>` : ""}
+      </p>
+      <p class="detalhe-notas">
+        <span class="${perfil === "Pucca" ? "destaque" : ""}">Pucca: <b>${estrelas(i.notaPucca)}</b></span><br>
+        <span class="${perfil === "Garu" ? "destaque" : ""}">Garu: <b>${estrelas(i.notaGaru)}</b></span>
+      </p>
+      <div class="chips">
+        ${i.genero ? `<span class="chip">${esc(i.genero)}</span>` : ""}${i.genero2 ? `<span class="chip">${esc(i.genero2)}</span>` : ""}
+      </div>
+      <p class="hint">O botão do Rave abre o app/site; a sala é criada lá dentro, o Rave não permite criar sala por site externo.</p>
+      <div class="modal-btns">
+        <span class="spacer"></span>
+        <button class="btn btn-ghost" id="d-editar">Editar</button>
+      </div>
+    </div>`;
   d.showModal();
   d.querySelector("#d-fechar").onclick = () => d.close();
   d.querySelector("#d-editar").onclick = () => { d.close(); editar(i); };
 }
 
 function editar(i) {
+  fecharMenu();
   const f = $("#form");
   $("#editor-titulo").textContent = i ? "Editar título" : "Novo título";
   $("#excluir").hidden = !i;
@@ -230,7 +333,9 @@ function importarTexto(texto) {
   salvar(); render();
   return ok;
 }
-$("#importar-abrir").onclick = () => { $("#importar-msg").textContent = ""; $("#importar").showModal(); };
+function abrirImportar() { fecharMenu(); $("#importar-msg").textContent = ""; $("#importar").showModal(); }
+document.querySelectorAll('[data-acao="importar"]').forEach((b) => b.onclick = abrirImportar);
+document.querySelectorAll('[data-acao="novo"]').forEach((b) => b.onclick = () => editar(null));
 $("#importar-cancelar").onclick = () => $("#importar").close();
 $("#importar-confirmar").onclick = () => {
   const n = importarTexto($("#colar").value);
@@ -242,11 +347,13 @@ $("#arquivo").onchange = async (e) => {
   const n = importarTexto(await f.text());
   $("#importar-msg").textContent = `${n} títulos importados do arquivo. Total: ${itens.length}.`;
 };
-$("#exportar").onclick = () => {
+function exportarDados() {
+  fecharMenu();
   const blob = new Blob([JSON.stringify(itens, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob); a.download = "cinemapg-catalogo.json"; a.click();
   URL.revokeObjectURL(a.href);
-};
+}
+document.querySelectorAll('[data-acao="exportar"]').forEach((b) => b.onclick = exportarDados);
 
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});

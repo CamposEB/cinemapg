@@ -1,6 +1,6 @@
 /* Cinema PG — service worker: rede primeiro, cache só sem internet. */
-const CACHE = "cinemapg-catalogo-v5";
-const SHELL = ["./", "index.html", "catalogo.css?v=5", "catalogo.js?v=5", "dados.js?v=5", "manifest.json",
+const CACHE = "cinemapg-catalogo-v6";
+const SHELL = ["./", "index.html", "catalogo.css?v=6", "catalogo.js?v=6", "dados.js?v=6", "manifest.json",
                "assets/perfil/avatar.jpg", "assets/perfil/garu.svg",
                "assets/icones/icon-192.png", "assets/icones/icon-512.png"];
 self.addEventListener("install", (e) => {

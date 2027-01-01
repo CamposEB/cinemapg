@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0a0a0a">
+<meta name="theme-color" content="#141414">
 <title>Cinema PG — Catálogo Pucca & Garu</title>
 <meta name="description" content="Catálogo de filmes, séries, animes e doramas da Pucca e do Garu.">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icones/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
-<link rel="stylesheet" href="catalogo.css?v=5">
+<link rel="stylesheet" href="catalogo.css?v=6">
 </head>
 <body>
 <section id="abertura" class="screen active" aria-label="Abertura Cinema PG">
@@ -35,8 +35,8 @@
 </section>
 
 <main id="app" class="screen app">
-  <header class="topbar">
-    <button class="brand brand-btn" id="trocar-perfil" title="Trocar de perfil">CINEMA <b>PG</b></button>
+  <header class="topbar" id="topbar">
+    <button class="brand brand-btn" id="logo-inicio" title="Início">CINEMA <b>PG</b></button>
     <nav class="tabs" id="tabs" aria-label="Tipos">
       <button data-tipo="Todos" class="on">Início</button>
       <button data-tipo="Filme">Filmes</button>
@@ -45,30 +45,47 @@
       <button data-tipo="Dorama">Doramas</button>
     </nav>
     <div class="top-actions">
-      <input id="busca" type="search" placeholder="Buscar título…" aria-label="Buscar título">
-      <select id="filtro-plataforma" aria-label="Filtrar por plataforma"><option value="">Plataformas</option></select>
-      <button class="btn btn-small" id="novo">+ Título</button>
-      <span class="mini-profile" id="mini-profile" title="Perfil atual"></span>
+      <div class="busca-box" id="busca-box">
+        <button class="icon-btn" id="busca-abrir" aria-label="Buscar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 3a7.5 7.5 0 1 0 4.6 13.3l4.7 4.7 1.7-1.7-4.7-4.7A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        </button>
+        <input id="busca" type="search" placeholder="Títulos…" aria-label="Buscar título" autocomplete="off">
+        <button class="icon-btn busca-fechar" id="busca-fechar" aria-label="Fechar busca" tabindex="-1">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg>
+        </button>
+      </div>
+      <button class="icon-btn" id="novo" title="Adicionar título" aria-label="Adicionar título">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6Z"/></svg>
+      </button>
+      <div class="perfil-menu-box">
+        <button class="mini-profile" id="mini-profile" title="Perfil" aria-label="Menu do perfil" aria-expanded="false"></button>
+        <div class="perfil-menu" id="perfil-menu" hidden>
+          <p class="perfil-menu-nome" id="perfil-menu-nome"></p>
+          <button id="trocar-perfil">Trocar de perfil</button>
+          <button data-acao="novo">Adicionar título</button>
+          <button data-acao="importar" id="importar-abrir">Importar da planilha</button>
+          <button data-acao="exportar" id="exportar">Exportar dados</button>
+          <label class="perfil-menu-filtro">Plataforma
+            <select id="filtro-plataforma" aria-label="Filtrar por plataforma"><option value="">Todas</option></select>
+          </label>
+        </div>
+      </div>
     </div>
   </header>
 
-  <section class="hero">
-    <img src="assets/catalogo/capa.jpg" alt="" onerror="this.src='assets/filme/poster.jpg'">
-    <div class="hero-text">
-      <p class="kicker">Pucca & Garu apresentam</p>
-      <h2>Nosso catálogo</h2>
-      <p id="hero-resumo">Filmes, séries, animes e doramas, com status e a nota dos dois.</p>
-      <div class="hero-btns">
-        <button class="btn btn-primary" id="importar-abrir">Importar da planilha</button>
-        <button class="btn btn-ghost" id="exportar">Exportar dados</button>
-      </div>
-    </div>
-  </section>
+  <section class="hero" id="hero" aria-label="Destaque"></section>
+
+  <div id="fileiras"></div>
+  <p class="empty" id="vazio" hidden>Nenhum título por aqui ainda. Toque no + para adicionar ou importe a planilha pelo menu do perfil.</p>
 
   <section class="dashboard" id="dashboard" aria-label="Totais por tipo"></section>
-  <div id="fileiras"></div>
-  <p class="empty" id="vazio" hidden>Nenhum título por aqui ainda. Use “Importar da planilha” ou “+ Título” para começar.</p>
-  <footer>Dados salvos neste aparelho (navegador). Exporte para fazer backup ou levar para outro aparelho.</footer>
+  <footer>
+    <p>Dados salvos neste aparelho (navegador). Exporte pelo menu do perfil para fazer backup ou levar para outro aparelho.</p>
+    <p class="footer-acoes">
+      <button data-acao="importar">Importar da planilha</button>
+      <button data-acao="exportar">Exportar dados</button>
+    </p>
+  </footer>
 </main>
 
 <dialog id="detalhe" class="modal"></dialog>
@@ -112,7 +129,7 @@
   </div>
 </dialog>
 
-<script src="dados.js?v=5"></script>
-<script src="catalogo.js?v=5"></script>
+<script src="dados.js?v=6"></script>
+<script src="catalogo.js?v=6"></script>
 </body>
 </html>
