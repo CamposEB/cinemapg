@@ -1,5 +1,8 @@
 /* Base inicial do catálogo: 105 títulos reais migrados da planilha CinemaPG.xlsx
-   (aba Lista, colunas A:L) em 31/12/2026. Nenhum título inventado. */
+   (aba Lista, colunas A:L) em 31/12/2026. Nenhum título inventado.
+   Pôsteres reais buscados em tempo de build em fontes públicas sem chave
+   (iTunes/Apple, TVmaze, Jikan/MyAnimeList); sem casamento seguro, poster fica vazio
+   e o card usa as iniciais como fallback. */
 window.CINEMAPG_SEED = [
   {
     "id": "seed-001",
@@ -13,7 +16,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/i0i7kGDrArtM1sCd8niZDC7iboV.jpg"
   },
   {
     "id": "seed-002",
@@ -27,7 +30,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/9FPx4MdIPsmbkXM0W1f23u1aoIC.jpg"
   },
   {
     "id": "seed-003",
@@ -41,7 +44,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "04/06/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/h0st50VJ755VG1kzSc2FgwtDHdk.jpg"
   },
   {
     "id": "seed-004",
@@ -55,7 +58,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/tw0i3kkmOTjDjGFZTLHKhoeXVvA.jpg"
   },
   {
     "id": "seed-005",
@@ -69,7 +72,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Crunchyroll",
     "data": "18/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/xDOSdE5NbXR0m82zfSVD8K3fRhg.jpg"
   },
   {
     "id": "seed-006",
@@ -83,7 +86,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/zQhjMsdk27gQOgHxPx3wuYVaq8L.jpg"
   },
   {
     "id": "seed-007",
@@ -97,7 +100,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/3kfqfvgS6Ejs3J1MHO7NiHJ8g1b.jpg"
   },
   {
     "id": "seed-008",
@@ -111,7 +114,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "NUNCA",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/bJ0SNoD0DchXo5nH3N81ABIe3H.jpg"
   },
   {
     "id": "seed-009",
@@ -125,7 +128,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/aesLt9fsKSA6KCgGxA60VVxjtLk.jpg"
   },
   {
     "id": "seed-010",
@@ -139,7 +142,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/8mAyDNSCZDiejPTm4lwgbztut7y.jpg"
   },
   {
     "id": "seed-011",
@@ -153,7 +156,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/pWvFmCtePO9Oq7s89dDBFGWSkb4.jpg"
   },
   {
     "id": "seed-012",
@@ -167,7 +170,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/i30zp0HtZ7FicUn065xrhnYKN90.jpg"
   },
   {
     "id": "seed-013",
@@ -181,7 +184,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/rKaaYM4CtuJZFdOA0SZWbaMNHbn.jpg"
   },
   {
     "id": "seed-014",
@@ -195,7 +198,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/qSpPMt3DK9wylDaxd0kRdbo9JM2.jpg"
   },
   {
     "id": "seed-015",
@@ -209,7 +212,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/huwNCvLZMET25n6QuOG7e1VwHss.jpg"
   },
   {
     "id": "seed-016",
@@ -223,7 +226,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/211/527722.jpg"
   },
   {
     "id": "seed-017",
@@ -237,7 +240,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/03/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/7CLiGJbAlJNlbMbgeVbLhaEx8XD.jpg"
   },
   {
     "id": "seed-018",
@@ -251,7 +254,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/03/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/7936Tglq1tM3eMXpssyrn0CxjeD.jpg"
   },
   {
     "id": "seed-019",
@@ -265,7 +268,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "01/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/mRbdOe5vMnY3HXxLnWgRFJHbCPs.jpg"
   },
   {
     "id": "seed-020",
@@ -279,7 +282,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hI5AhxFTSFabTG7Fvhczyb5ZIh8.jpg"
   },
   {
     "id": "seed-021",
@@ -293,7 +296,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Crunchyroll",
     "data": "12/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/aFcv9zeJtSbJHSYUlQCOQYV3Gio.jpg"
   },
   {
     "id": "seed-022",
@@ -307,7 +310,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/l6jn53LMu07uPt8A42JWIKi1Beb.jpg"
   },
   {
     "id": "seed-023",
@@ -321,7 +324,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/m1lky5ftnhLRpkoYWKssH8qvlRU.jpg"
   },
   {
     "id": "seed-024",
@@ -335,7 +338,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hekpVNWOROZm57RS4OLW0ySkxx9.jpg"
   },
   {
     "id": "seed-025",
@@ -349,7 +352,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hqOIldYJTq8eI1APi4tx4rZuiHe.jpg"
   },
   {
     "id": "seed-026",
@@ -363,7 +366,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/zXfQcdTx0jxbH5Atpwjvb5z5VjE.jpg"
   },
   {
     "id": "seed-027",
@@ -377,7 +380,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "3",
     "plataforma": "Netflix",
     "data": "19/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/4ObTwWSADRETMEqrlpXiubZrOc1.jpg"
   },
   {
     "id": "seed-028",
@@ -391,7 +394,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "20/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/9NyTTmE6H1qUcmx4bNxF6R8CTil.jpg"
   },
   {
     "id": "seed-029",
@@ -405,7 +408,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4,5",
     "plataforma": "Netflix",
     "data": "20/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/6qzaF7IH9pYg2wOiOwfyf9thRkt.jpg"
   },
   {
     "id": "seed-030",
@@ -419,7 +422,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "22/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/bQuliBxybV8qrnuIz8ByiCyr5b6.jpg"
   },
   {
     "id": "seed-031",
@@ -433,7 +436,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "22/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/6lp4uDxLqLEw1CzW1SUOYJ3zdKD.jpg"
   },
   {
     "id": "seed-032",
@@ -447,7 +450,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/8IEzyoBOCbKIvJ9DMwHgceJkNsP.jpg"
   },
   {
     "id": "seed-033",
@@ -461,7 +464,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg"
   },
   {
     "id": "seed-034",
@@ -475,7 +478,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/8JkXzfzwpZNZV72vSbG5c3Vn6Tt.jpg"
   },
   {
     "id": "seed-035",
@@ -489,7 +492,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/04/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/dipKX3GZj0vear7UNbldc7jgskE.jpg"
   },
   {
     "id": "seed-036",
@@ -503,7 +506,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/2Qi13G9tjRtCBeT6Lsw9jY45EES.jpg"
   },
   {
     "id": "seed-037",
@@ -517,7 +520,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/5npjz2n8ljXvROQev3sbSSAlVMI.jpg"
   },
   {
     "id": "seed-038",
@@ -531,7 +534,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/daorfyZdHkI44vuf3DVDbmJkYQI.jpg"
   },
   {
     "id": "seed-039",
@@ -545,7 +548,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/549UoU38uoikbqgXG09rkkfIEWf.jpg"
   },
   {
     "id": "seed-040",
@@ -559,7 +562,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/y14q7jWS0vH8ZuWPS1v8t8qCmBO.jpg"
   },
   {
     "id": "seed-041",
@@ -573,7 +576,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/eJj5z94NtIn2iVPWFWcrzdqgtaR.jpg"
   },
   {
     "id": "seed-042",
@@ -587,7 +590,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/xx8Lw28eJGEn8QyQVQExuIBDo3z.jpg"
   },
   {
     "id": "seed-043",
@@ -601,7 +604,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/y9yJd2qIIwhZcllHeKHsz5eRvNr.jpg"
   },
   {
     "id": "seed-044",
@@ -615,7 +618,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "2",
     "plataforma": "RT",
     "data": "06/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/dCdXagFYR7WwaHuVmZgzw4F0KpP.jpg"
   },
   {
     "id": "seed-045",
@@ -629,7 +632,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "2",
     "plataforma": "RT",
     "data": "09/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/gnaDXTfRlTrQ5gYhpEFJKlGuNmA.jpg"
   },
   {
     "id": "seed-046",
@@ -643,7 +646,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "10/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/l9f2prMV3b9VtyZRIFHZ6gSfWdD.jpg"
   },
   {
     "id": "seed-047",
@@ -657,7 +660,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "14/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/7b2oD1oxUxdDft486Q7oPNPzMlf.jpg"
   },
   {
     "id": "seed-048",
@@ -671,7 +674,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "16/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/pYHypEGMKtFTSQqfWC6IJFeaz1J.jpg"
   },
   {
     "id": "seed-049",
@@ -685,7 +688,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "05/09/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/otNvEdwTLDTWDSnfsliv1LmlrWs.jpg"
   },
   {
     "id": "seed-050",
@@ -699,7 +702,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "26/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hO6k34ZNDwWzgcnzFbqYf2Rjg5W.jpg"
   },
   {
     "id": "seed-051",
@@ -713,7 +716,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "13/05/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/1a60KPNTC4JKYphNQveAB37Lyif.jpg"
   },
   {
     "id": "seed-052",
@@ -727,7 +730,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/4S48ddVZl2KygeNRIRLotyaTlJZ.jpg"
   },
   {
     "id": "seed-053",
@@ -741,7 +744,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "07/08/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/h59Go2QUP2duv6vd6f8IiZ8okSt.jpg"
   },
   {
     "id": "seed-054",
@@ -755,7 +758,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/en13pIHgNWoVnkVNFdrCFvBVUwS.jpg"
   },
   {
     "id": "seed-055",
@@ -769,7 +772,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hiuBB4ZqGbL7uihdVPUahFtg7Zr.jpg"
   },
   {
     "id": "seed-056",
@@ -783,7 +786,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "08/08/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/8kejSfDi4eM9JcjdX1mEbMXDzju.jpg"
   },
   {
     "id": "seed-057",
@@ -797,7 +800,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "08/08/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/uRzhyPrwsfHxSKIvywkKw0Noy6D.jpg"
   },
   {
     "id": "seed-058",
@@ -811,7 +814,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "09/08/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/4NBsH4eaDYykvGMObg5r47K3lk0.jpg"
   },
   {
     "id": "seed-059",
@@ -825,7 +828,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/60QTTSHQubpl4C78N6UWmb4TgQP.jpg"
   },
   {
     "id": "seed-060",
@@ -839,7 +842,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "11/08/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/ttPNKyqXv3kK92tCw4zI7tjOaOn.jpg"
   },
   {
     "id": "seed-061",
@@ -853,7 +856,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/qykTIEJQF8cunKD0CKOqab15wns.jpg"
   },
   {
     "id": "seed-062",
@@ -867,7 +870,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/cZQGStlHJffKR7j6I7r3oY3GtN8.jpg"
   },
   {
     "id": "seed-063",
@@ -881,7 +884,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "12/09/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/r8IqmVSFxk5NSDToMDr6lP2UyrO.jpg"
   },
   {
     "id": "seed-064",
@@ -895,7 +898,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "07/09/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/bT7tG3tZIYmAy43VT5zRxYnk25r.jpg"
   },
   {
     "id": "seed-065",
@@ -923,7 +926,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/616/1540991.jpg"
   },
   {
     "id": "seed-067",
@@ -937,7 +940,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/vORXihb6o0UvzHZfikBSD7H13Qk.jpg"
   },
   {
     "id": "seed-068",
@@ -951,7 +954,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/pxtqoLHy5m54XnkCcejXfsHnqaa.jpg"
   },
   {
     "id": "seed-069",
@@ -965,7 +968,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/iIAIlKKk0r0GCFeDo2SNFzW8sbS.jpg"
   },
   {
     "id": "seed-070",
@@ -979,7 +982,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/mWO3R4i6DJa0Qb0dX3LBRCUzSd2.jpg"
   },
   {
     "id": "seed-071",
@@ -993,7 +996,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/rVU4tDYu8d8w9T5qsBqHNXEGOd7.jpg"
   },
   {
     "id": "seed-072",
@@ -1007,7 +1010,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/5958Nt4QX6aRSUdQnvNw8wqjTJQ.jpg"
   },
   {
     "id": "seed-073",
@@ -1021,7 +1024,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/4pGy7QC1vEgALDVv2L1HNIEgd1N.jpg"
   },
   {
     "id": "seed-074",
@@ -1035,7 +1038,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/521/1304218.jpg"
   },
   {
     "id": "seed-075",
@@ -1049,7 +1052,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/29QY0eScq4chCvZNBx3BIxNdbml.jpg"
   },
   {
     "id": "seed-076",
@@ -1063,7 +1066,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/yOxuLkzG7TTUITEZm6kivuHmIiR.jpg"
   },
   {
     "id": "seed-077",
@@ -1077,7 +1080,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/59lsjEWn0eWbOF6lBnob8cogdGx.jpg"
   },
   {
     "id": "seed-078",
@@ -1091,7 +1094,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/6UDohjhxprSjsnZfqbbpuwxDPSS.jpg"
   },
   {
     "id": "seed-079",
@@ -1105,7 +1108,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/eZX2GyAJt5k0bL4OJbZGDvvxESD.jpg"
   },
   {
     "id": "seed-080",
@@ -1119,7 +1122,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "09/09/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/gB7LZHirRX8VbDixkmk32uXxZSN.jpg"
   },
   {
     "id": "seed-081",
@@ -1133,7 +1136,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/oEAOkiw6EvwLNcNWTEmp4uDfVLY.jpg"
   },
   {
     "id": "seed-082",
@@ -1147,7 +1150,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/agMg4I4EFMYlEmgnWSHkd8vM2sI.jpg"
   },
   {
     "id": "seed-083",
@@ -1161,7 +1164,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/WzFHnJY44uDERER0xi1jOdoafT.jpg"
   },
   {
     "id": "seed-084",
@@ -1175,7 +1178,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/bMOKAjTU1TNUjRSF7icldbii06u.jpg"
   },
   {
     "id": "seed-085",
@@ -1189,7 +1192,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/mMEg9i73VGtsQ0amvj6Jsow3nct.jpg"
   },
   {
     "id": "seed-086",
@@ -1203,7 +1206,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/5HH7LJwffzXi1D2OV2YuE5TZjOB.jpg"
   },
   {
     "id": "seed-087",
@@ -1217,7 +1220,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "3",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/k13tASemEhEDMV089QOlImesdBq.jpg"
   },
   {
     "id": "seed-088",
@@ -1231,7 +1234,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "12/11/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/oxZX9s92Xr5f7mnFCGyEsB5mCOb.jpg"
   },
   {
     "id": "seed-089",
@@ -1245,7 +1248,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/hx84Fg4I35nkxtH69e9aOmUVtdR.jpg"
   },
   {
     "id": "seed-090",
@@ -1259,7 +1262,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/578tlvbrpFwc959bQTT93W2RYA.jpg"
   },
   {
     "id": "seed-091",
@@ -1273,7 +1276,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "10000",
     "plataforma": "RT",
     "data": "28/11/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/k42rlc5drUiSl9s8lqeM9dLjHQw.jpg"
   },
   {
     "id": "seed-092",
@@ -1287,7 +1290,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg"
   },
   {
     "id": "seed-093",
@@ -1301,7 +1304,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/9lL4etMuaZnqlSzkf0zEm3gbvlR.jpg"
   },
   {
     "id": "seed-094",
@@ -1315,7 +1318,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "12/11/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/sOUWRai0215iUSMackrZx3Y1j05.jpg"
   },
   {
     "id": "seed-095",
@@ -1329,7 +1332,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/k7RpV5js6iSk04DSyKSGY6ej6tA.jpg"
   },
   {
     "id": "seed-096",
@@ -1343,7 +1346,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://static.tvmaze.com/uploads/images/original_untouched/619/1549498.jpg"
   },
   {
     "id": "seed-097",
@@ -1357,7 +1360,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "31/10/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/diXtQic9EzM3HRpvA0PfL32kkJ0.jpg"
   },
   {
     "id": "seed-098",
@@ -1371,7 +1374,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/6vYIqxLrkfpkBDqA8ztw0xMxcfE.jpg"
   },
   {
     "id": "seed-099",
@@ -1385,7 +1388,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/uFNHrunRIlyzRlRS7c9InUVgFDa.jpg"
   },
   {
     "id": "seed-100",
@@ -1399,7 +1402,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/qNrL1DAHxLA5Bh5sc2xMWJ1pHa8.jpg"
   },
   {
     "id": "seed-101",
@@ -1413,7 +1416,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/opMEH9JLmkYumUTJib321REvezr.jpg"
   },
   {
     "id": "seed-102",
@@ -1427,7 +1430,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/5sWqEJSGfLq6ssXFexDAB5PdopR.jpg"
   },
   {
     "id": "seed-103",
@@ -1441,7 +1444,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/fqjA7j8R5xDVuU5Lg8zuG3s6smV.jpg"
   },
   {
     "id": "seed-104",
@@ -1455,7 +1458,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "",
     "data": "",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/blL4dpmy2Vc65VtnJwlEX7w0uEf.jpg"
   },
   {
     "id": "seed-105",
@@ -1469,6 +1472,6 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "",
     "data": "30/12/2026",
-    "poster": ""
+    "poster": "https://image.tmdb.org/t/p/w500/9YcNx1dnNkZ3PZzrMqc52WjCEcw.jpg"
   }
 ];

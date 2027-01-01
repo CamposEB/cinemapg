@@ -8,11 +8,42 @@ let tipoAtivo = "Todos";
 let itens = carregar();
 
 function carregar() {
+  const seed = window.CINEMAPG_SEED || [];
   try {
     const salvo = JSON.parse(localStorage.getItem(KEY) || "null");
-    if (Array.isArray(salvo)) return salvo;
+    if (Array.isArray(salvo)) {
+      /* completa pôsteres novos da base em quem já tinha dados salvos no aparelho */
+      const posterSeed = new Map(seed.map((i) => [i.id, i.poster]));
+      return salvo.map((i) => (i.poster ? i : { ...i, poster: posterSeed.get(i.id) || "" }));
+    }
   } catch (e) { /* usa a base inicial */ }
-  return (window.CINEMAPG_SEED || []).slice();
+  return seed.slice();
+}
+
+/* Pôster via TMDB no servidor (Cloudflare Pages Function /api/poster).
+   A chave fica só no secret da Cloudflare; sem Function ou sem chave,
+   o card mantém as iniciais como fallback, sem erro na tela. */
+let apiPosterIndisponivel = false;
+const posterTentado = new Set();
+async function completarPosters(lista) {
+  if (apiPosterIndisponivel) return;
+  const cache = JSON.parse(localStorage.getItem(KEY + "-posters") || "{}");
+  let mudou = false;
+  for (const i of lista) {
+    if (i.poster || posterTentado.has(i.id)) continue;
+    if (cache[i.id]) { i.poster = cache[i.id]; mudou = true; continue; }
+    posterTentado.add(i.id);
+    try {
+      const r = await fetch(`api/poster?titulo=${encodeURIComponent(i.titulo)}&tipo=${encodeURIComponent(i.tipo)}`);
+      if (!r.ok) { apiPosterIndisponivel = true; break; }
+      const d = await r.json();
+      if (d.poster) { i.poster = d.poster; cache[i.id] = d.poster; mudou = true; }
+    } catch (e) { apiPosterIndisponivel = true; break; }
+  }
+  if (mudou) {
+    localStorage.setItem(KEY + "-posters", JSON.stringify(cache));
+    render();
+  }
 }
 function salvar() { localStorage.setItem(KEY, JSON.stringify(itens)); }
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
@@ -100,6 +131,7 @@ function render() {
     return `<section class="fileira"><h3>${ROTULOS[st]}</h3><div class="trilho">${doStatus.map(card).join("")}</div></section>`;
   }).join("");
   document.querySelectorAll(".card").forEach((c) => c.onclick = () => detalhe(c.dataset.id));
+  completarPosters(lista);
 }
 
 function card(i) {
