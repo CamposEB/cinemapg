@@ -247,11 +247,12 @@ function detalhe(id) {
   const i = itens.find((x) => x.id === id); if (!i) return;
   const d = $("#detalhe");
   d.innerHTML = `
+    <div class="modal-scroll">
+    <button class="icon-btn detalhe-fechar" id="d-fechar" aria-label="Fechar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg>
+    </button>
     <div class="detalhe-topo">
       <img src="${esc(fundoGrande(i))}" alt="" onerror="this.onerror=null;this.src='assets/catalogo/capa.jpg'">
-      <button class="icon-btn detalhe-fechar" id="d-fechar" aria-label="Fechar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg>
-      </button>
       <div class="detalhe-topo-texto">
         <h3>${esc(i.titulo)}</h3>
         <div class="hero-btns">
@@ -280,11 +281,33 @@ function detalhe(id) {
         <span class="spacer"></span>
         <button class="btn btn-ghost" id="d-editar">Editar</button>
       </div>
+    </div>
     </div>`;
   d.showModal();
   d.querySelector("#d-fechar").onclick = () => d.close();
   d.querySelector("#d-editar").onclick = () => { d.close(); editar(i); };
 }
+
+/* Modais: fechar tocando fora (backdrop) e com Esc, sem perder o que foi digitado */
+function fecharAoTocarFora(dialogo, aoFechar) {
+  dialogo.addEventListener("click", (e) => {
+    const r = dialogo.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) aoFechar();
+  });
+}
+let editorInicial = "";
+function editorAlterado() {
+  return JSON.stringify([...new FormData($("#form")).entries()]) !== editorInicial;
+}
+function fecharEditor() {
+  if (editorAlterado() && !confirm("Você fez alterações sem salvar. Descartar e fechar?")) return;
+  $("#editor").close();
+}
+fecharAoTocarFora($("#editor"), fecharEditor);
+fecharAoTocarFora($("#detalhe"), () => $("#detalhe").close());
+$("#editor").addEventListener("cancel", (e) => {
+  if (editorAlterado() && !confirm("Você fez alterações sem salvar. Descartar e fechar?")) e.preventDefault();
+});
 
 function editar(i) {
   fecharMenu();
@@ -293,10 +316,13 @@ function editar(i) {
   $("#excluir").hidden = !i;
   const v = i || { id: "", titulo: "", tipo: "Filme", status: "Não Iniciado", genero: "", genero2: "", temporada: "", plataforma: "", notaPucca: "", notaGaru: "", data: "", poster: "" };
   Object.keys(v).forEach((k) => { if (f.elements[k]) f.elements[k].value = v[k] ?? ""; });
+  editorInicial = JSON.stringify([...new FormData(f).entries()]);
+  $("#editor .modal-scroll").scrollTop = 0;
   $("#editor").showModal();
 }
 $("#novo").onclick = () => editar(null);
-$("#cancelar").onclick = () => $("#editor").close();
+$("#cancelar").onclick = fecharEditor;
+$("#editor-fechar").onclick = fecharEditor;
 $("#excluir").onclick = () => {
   const id = $("#form").elements.id.value;
   if (confirm("Excluir este título do catálogo?")) {
@@ -333,14 +359,25 @@ function importarTexto(texto) {
   salvar(); render();
   return ok;
 }
-function abrirImportar() { fecharMenu(); $("#importar-msg").textContent = ""; $("#importar").showModal(); }
+function abrirImportar() { fecharMenu(); $("#importar-msg").textContent = ""; $("#importar .modal-scroll").scrollTop = 0; $("#importar").showModal(); }
+function fecharImportar() {
+  if ($("#colar").value.trim() && !confirm("Você colou texto sem importar. Descartar e fechar?")) return;
+  $("#colar").value = "";
+  $("#importar").close();
+}
+fecharAoTocarFora($("#importar"), fecharImportar);
+$("#importar").addEventListener("cancel", (e) => {
+  if ($("#colar").value.trim() && !confirm("Você colou texto sem importar. Descartar e fechar?")) e.preventDefault();
+  else $("#colar").value = "";
+});
 document.querySelectorAll('[data-acao="importar"]').forEach((b) => b.onclick = abrirImportar);
 document.querySelectorAll('[data-acao="novo"]').forEach((b) => b.onclick = () => editar(null));
-$("#importar-cancelar").onclick = () => $("#importar").close();
+$("#importar-cancelar").onclick = fecharImportar;
+$("#importar-fechar").onclick = fecharImportar;
 $("#importar-confirmar").onclick = () => {
   const n = importarTexto($("#colar").value);
   $("#importar-msg").textContent = n ? `${n} títulos importados. Total no catálogo: ${itens.length}.` : "Nada importado: confira se colou as linhas da aba Lista.";
-  if (n) setTimeout(() => $("#importar").close(), 900);
+  if (n) { $("#colar").value = ""; setTimeout(() => $("#importar").close(), 900); }
 };
 $("#arquivo").onchange = async (e) => {
   const f = e.target.files[0]; if (!f) return;

@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icones/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
-<link rel="stylesheet" href="catalogo.css?v=6">
+<link rel="stylesheet" href="catalogo.css?v=7">
 </head>
 <body>
 <section id="abertura" class="screen active" aria-label="Abertura Cinema PG">
@@ -92,7 +92,11 @@
 
 <dialog id="editor" class="modal">
   <form id="form" method="dialog">
-    <h3 id="editor-titulo">Novo título</h3>
+    <div class="modal-cabecalho">
+      <h3 id="editor-titulo">Novo título</h3>
+      <button type="button" class="icon-btn modal-fechar" id="editor-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg></button>
+    </div>
+    <div class="modal-scroll">
     <input type="hidden" name="id">
     <label>Título <input name="titulo" required></label>
     <div class="grid2">
@@ -107,29 +111,39 @@
       <label>Data de conclusão <input name="data" placeholder="dd/mm/aaaa ou NUNCA"></label>
       <label>Poster (URL, opcional) <input name="poster" placeholder="https://…"></label>
     </div>
-    <div class="modal-btns">
-      <button type="button" class="btn btn-danger" id="excluir" hidden>Excluir</button>
-      <span class="spacer"></span>
-      <button type="button" class="btn btn-ghost" id="cancelar">Cancelar</button>
-      <button class="btn btn-primary" value="salvar">Salvar</button>
+    </div>
+    <div class="modal-rodape">
+      <div class="modal-btns">
+        <button type="button" class="btn btn-danger" id="excluir" hidden>Excluir</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn btn-ghost" id="cancelar">Cancelar</button>
+        <button class="btn btn-primary" value="salvar">Salvar</button>
+      </div>
     </div>
   </form>
 </dialog>
 
 <dialog id="importar" class="modal">
-  <h3>Importar da planilha CinemaPG</h3>
+  <div class="modal-cabecalho">
+    <h3>Importar da planilha CinemaPG</h3>
+    <button type="button" class="icon-btn modal-fechar" id="importar-fechar" aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg></button>
+  </div>
+  <div class="modal-scroll">
   <p>Na planilha, aba <b>Lista</b>, selecione as colunas <b>A até L</b> (com ou sem cabeçalho), copie e cole aqui. Também aceita CSV/TSV exportado. Colunas: Título, Tipo, Gênero, Gênero2, Status, Temporada, Nota Pucca, AvaliaçãoP, Nota Garu, AvaliaçãoG, Plataforma, Data de conclusão.</p>
   <textarea id="colar" rows="9" placeholder="Cole aqui as linhas copiadas da planilha…"></textarea>
   <p class="hint" id="importar-msg"></p>
-  <div class="modal-btns">
-    <label class="btn btn-ghost file-btn">Arquivo CSV/TSV <input type="file" id="arquivo" accept=".csv,.tsv,.txt" hidden></label>
-    <span class="spacer"></span>
-    <button class="btn btn-ghost" id="importar-cancelar">Cancelar</button>
-    <button class="btn btn-primary" id="importar-confirmar">Importar</button>
+  </div>
+  <div class="modal-rodape">
+    <div class="modal-btns">
+      <label class="btn btn-ghost file-btn">Arquivo CSV/TSV <input type="file" id="arquivo" accept=".csv,.tsv,.txt" hidden></label>
+      <span class="spacer"></span>
+      <button class="btn btn-ghost" id="importar-cancelar">Cancelar</button>
+      <button class="btn btn-primary" id="importar-confirmar">Importar</button>
+    </div>
   </div>
 </dialog>
 
-<script src="dados.js?v=6"></script>
-<script src="catalogo.js?v=6"></script>
+<script src="dados.js?v=7"></script>
+<script src="catalogo.js?v=7"></script>
 </body>
 </html>
