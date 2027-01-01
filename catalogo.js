@@ -43,11 +43,18 @@ function mostrar(id) {
   document.querySelectorAll(".screen").forEach((el) => el.classList.toggle("active", el.id === id));
   window.scrollTo(0, 0);
 }
-$("#entrar").onclick = () => mostrar("perfis");
+const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#entrar").onclick = () => {
+  const abertura = $("#abertura");
+  if (semMovimento || abertura.classList.contains("saindo")) { mostrar("perfis"); return; }
+  abertura.classList.add("saindo");
+  setTimeout(() => { mostrar("perfis"); abertura.classList.remove("saindo"); }, 380);
+};
 document.querySelectorAll(".profile").forEach((b) => b.onclick = () => {
   perfil = b.dataset.profile;
   localStorage.setItem(KEY + "-perfil", perfil);
-  $("#mini-profile").textContent = perfil[0];
+  const foto = perfil === "Pucca" ? "assets/perfil/avatar.jpg" : "assets/perfil/garu.svg";
+  $("#mini-profile").innerHTML = `<img src="${foto}" alt="">`;
   $("#mini-profile").title = "Perfil: " + perfil + " (toque em CINEMA PG para trocar)";
   render(); mostrar("app");
 });
