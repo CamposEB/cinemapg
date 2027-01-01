@@ -5,6 +5,8 @@ const STATUS = ["Assistindo", "Concluído", "Pausado", "Não Iniciado", "Cancela
 const ROTULOS = { "Assistindo": "Continuar assistindo", "Concluído": "Concluídos", "Pausado": "Pausados", "Não Iniciado": "Não iniciados", "Cancelado": "Cancelados" };
 let perfil = localStorage.getItem(KEY + "-perfil") || "";
 let tipoAtivo = "Todos";
+let grade = null; /* null = home; {titulo, itens()} = grade completa de uma fileira */
+let nvTipo = "", nvPlataforma = "", nvOrdem = "padrao";
 let itens = carregar();
 
 function carregar() {
@@ -12,9 +14,15 @@ function carregar() {
   try {
     const salvo = JSON.parse(localStorage.getItem(KEY) || "null");
     if (Array.isArray(salvo)) {
-      /* pôster da base vence o salvo, para correções chegarem a quem já abriu */
-      const posterSeed = new Map(seed.map((i) => [i.id, i.poster]));
-      return salvo.map((i) => ({ ...i, poster: posterSeed.get(i.id) || i.poster || "" }));
+      /* pôster e metadados da base vencem o salvo, para correções chegarem a quem já abriu */
+      const seedPorId = new Map(seed.map((i) => [i.id, i]));
+      return salvo.map((i) => {
+        const s = seedPorId.get(i.id) || {};
+        return { ...i, poster: s.poster || i.poster || "",
+          ano: s.ano ?? i.ano, sinopse: s.sinopse || i.sinopse || "",
+          duracao: s.duracao || i.duracao || "", episodios: s.episodios ?? i.episodios,
+          temporadas: s.temporadas ?? i.temporadas, duracaoEpisodio: s.duracaoEpisodio || i.duracaoEpisodio || "" };
+      });
     }
   } catch (e) { /* usa a base inicial */ }
   return seed.slice();
@@ -45,7 +53,80 @@ async function completarPosters(lista) {
     render();
   }
 }
-function salvar() { localStorage.setItem(KEY, JSON.stringify(itens)); }
+function salvarLocal() { localStorage.setItem(KEY, JSON.stringify(itens)); }
+
+/* Sincronização entre aparelhos via Cloudflare Pages Function /api/catalogo
+   (KV vinculado como CATALOGO). Sem o KV vinculado a Function responde 501
+   e o site segue só com os dados locais, sem erro na tela. */
+let syncDisponivel = null; /* null = ainda não sabe */
+let syncBase = Number(localStorage.getItem(KEY + "-sync-ts") || 0);
+let syncTimer = null, syncEnviando = false;
+function syncStatus(txt) { const el = $("#sync-status"); if (el) el.textContent = txt; }
+function salvar() {
+  salvarLocal();
+  if (syncDisponivel === false) return;
+  clearTimeout(syncTimer);
+  syncTimer = setTimeout(enviarSync, 700);
+}
+async function enviarSync() {
+  if (syncEnviando || syncDisponivel === false) return;
+  syncEnviando = true;
+  try {
+    const r = await fetch("api/catalogo", {
+      method: "PUT", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ itens, baseAtualizadoEm: syncBase }),
+    });
+    if (r.status === 501 || r.status === 404) { syncDisponivel = false; return; }
+    if (r.status === 409) { /* outro aparelho salvou antes: puxa a versão nova */
+      const d = await r.json().catch(() => null);
+      if (d && Array.isArray(d.itens)) aplicarRemoto(d);
+      return;
+    }
+    if (!r.ok) return;
+    const d = await r.json().catch(() => null);
+    syncDisponivel = true;
+    if (d && d.atualizadoEm) { syncBase = d.atualizadoEm; localStorage.setItem(KEY + "-sync-ts", String(syncBase)); }
+    syncStatus("Catálogo sincronizado entre aparelhos. Editar aqui aparece no outro aparelho ao abrir ou voltar para a página.");
+  } catch (e) { /* sem internet: fica local e tenta no próximo salvar */ }
+  finally { syncEnviando = false; }
+}
+function aplicarRemoto(d) {
+  const seed = window.CINEMAPG_SEED || [];
+  const seedPorId = new Map(seed.map((i) => [i.id, i]));
+  itens = d.itens.map((i) => {
+    const s = seedPorId.get(i.id) || {};
+    return { ...i, poster: s.poster || i.poster || "", ano: s.ano ?? i.ano,
+      sinopse: s.sinopse || i.sinopse || "", duracao: s.duracao || i.duracao || "",
+      episodios: s.episodios ?? i.episodios, temporadas: s.temporadas ?? i.temporadas,
+      duracaoEpisodio: s.duracaoEpisodio || i.duracaoEpisodio || "" };
+  });
+  syncBase = d.atualizadoEm || syncBase;
+  localStorage.setItem(KEY + "-sync-ts", String(syncBase));
+  salvarLocal(); render();
+}
+async function puxarSync() {
+  if (syncDisponivel === false) return;
+  try {
+    const r = await fetch("api/catalogo", { headers: { accept: "application/json" } });
+    if (r.status === 501 || r.status === 404) { syncDisponivel = false; return; }
+    if (!r.ok) return;
+    syncDisponivel = true;
+    const d = await r.json().catch(() => null);
+    if (d && Array.isArray(d.itens) && d.atualizadoEm > syncBase) {
+      if (!syncBase && localStorage.getItem(KEY)) {
+        /* primeira sincronização neste aparelho com edições locais: junta os dois, local vence por id */
+        const porId = new Map(d.itens.map((i) => [i.id, i]));
+        itens.forEach((i) => porId.set(i.id, i));
+        itens = [...porId.values()];
+        syncBase = d.atualizadoEm; salvarLocal(); render(); enviarSync();
+      } else aplicarRemoto(d);
+    }
+    else if (d && !d.itens) enviarSync(); /* nuvem vazia: semeia com o catálogo atual */
+    if (syncDisponivel) syncStatus("Catálogo sincronizado entre aparelhos. Editar aqui aparece no outro aparelho ao abrir ou voltar para a página.");
+  } catch (e) { /* offline */ }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) puxarSync(); });
+addEventListener("focus", puxarSync);
 function uid() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 8); }
 function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function num(v) { const n = parseFloat(String(v ?? "").replace(",", ".")); return Number.isFinite(n) ? n : null; }
@@ -93,7 +174,7 @@ document.querySelectorAll(".profile").forEach((b) => b.onclick = () => {
 });
 $("#trocar-perfil").onclick = () => { fecharMenu(); mostrar("perfis"); };
 $("#logo-inicio").onclick = () => {
-  tipoAtivo = "Todos";
+  tipoAtivo = "Todos"; grade = null;
   document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x.dataset.tipo === "Todos"));
   render(); window.scrollTo({ top: 0, behavior: semMovimento ? "auto" : "smooth" });
 };
@@ -135,7 +216,7 @@ document.addEventListener("click", (e) => { if (!e.target.closest(".perfil-menu-
 
 $("#tabs").addEventListener("click", (e) => {
   const b = e.target.closest("button[data-tipo]"); if (!b) return;
-  tipoAtivo = b.dataset.tipo;
+  tipoAtivo = b.dataset.tipo; grade = null;
   document.querySelectorAll("#tabs button").forEach((x) => x.classList.toggle("on", x === b));
   render();
 });
@@ -146,9 +227,52 @@ function filtrados() {
   const q = $("#busca").value.trim().toLowerCase();
   const plat = $("#filtro-plataforma").value;
   return itens.filter((i) =>
-    (tipoAtivo === "Todos" || i.tipo === tipoAtivo) &&
+    (tipoAtivo === "Todos" || tipoAtivo === "NaoVimos" || i.tipo === tipoAtivo) &&
     (!plat || i.plataforma === plat) &&
     (!q || i.titulo.toLowerCase().includes(q)));
+}
+function notaMedia(i) {
+  const a = num(i.notaPucca), b = num(i.notaGaru);
+  if (a === null && b === null) return null;
+  const cap = (n) => Math.max(0, Math.min(5, n));
+  return ((a === null ? 0 : cap(a)) + (b === null ? 0 : cap(b))) / ((a !== null) + (b !== null));
+}
+function topCasal(lista) {
+  return lista.filter((i) => i.status === "Concluído" && notaMedia(i) !== null)
+    .sort((x, y) => notaMedia(y) - notaMedia(x))
+    .slice(0, 20);
+}
+function divergencia(lista) {
+  return lista.filter((i) => num(i.notaPucca) !== null && num(i.notaGaru) !== null)
+    .map((i) => ({ i, dif: Math.abs(num(i.notaPucca) - num(i.notaGaru)) }))
+    .filter((x) => x.dif > 0)
+    .sort((a, b) => b.dif - a.dif).slice(0, 20).map((x) => x.i);
+}
+/* Nota esperada: média dos gêneros nos concluídos, com as notas dos dois */
+function notasEsperadas() {
+  const soma = {}, conta = {};
+  let total = 0, n = 0;
+  itens.filter((i) => i.status === "Concluído").forEach((i) => {
+    const m = notaMedia(i); if (m === null) return;
+    total += m; n++;
+    [i.genero, i.genero2].filter(Boolean).forEach((g) => { soma[g] = (soma[g] || 0) + m; conta[g] = (conta[g] || 0) + 1; });
+  });
+  const geral = n ? total / n : 0;
+  return (i) => {
+    const gs = [i.genero, i.genero2].filter((g) => g && conta[g]);
+    if (!gs.length) return geral;
+    return gs.reduce((acc, g) => acc + soma[g] / conta[g], 0) / gs.length;
+  };
+}
+function naoVimos() {
+  const q = $("#busca").value.trim().toLowerCase();
+  let lista = itens.filter((i) => i.status === "Não Iniciado" &&
+    (!nvTipo || i.tipo === nvTipo) &&
+    (!nvPlataforma || i.plataforma === nvPlataforma) &&
+    (!q || i.titulo.toLowerCase().includes(q)));
+  if (nvOrdem === "esperada") { const esp = notasEsperadas(); lista = lista.slice().sort((a, b) => esp(b) - esp(a)); }
+  else if (nvOrdem === "titulo") lista = lista.slice().sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+  return lista;
 }
 
 function render() {
@@ -160,32 +284,114 @@ function render() {
   $("#dashboard").innerHTML =
     tipos.map((t) => `<span class="stat"><b>${itens.filter((i) => i.tipo === t).length}</b>${t === "Filme" ? "Filmes" : t + "s"}</span>`).join("") +
     `<span class="stat"><b>${itens.length}</b>Total</span>` +
-    `<span class="stat"><b>${itens.filter((i) => i.status === "Concluído").length}</b>Concluídos</span>`;
-  document.body.classList.toggle("buscando", Boolean($("#busca").value.trim()));
+    `<span class="stat"><b>${itens.filter((i) => i.status === "Concluído").length}</b>Concluídos</span>` +
+    `<span class="stat"><b>${itens.filter((i) => i.status === "Não Iniciado").length}</b>Não vimos</span>`;
+  const buscando = Boolean($("#busca").value.trim());
+  document.body.classList.toggle("buscando", buscando);
+  const emGrade = tipoAtivo === "NaoVimos" || Boolean(grade);
+  document.body.classList.toggle("em-grade", emGrade && !buscando);
   renderHero();
+
+  if (tipoAtivo === "NaoVimos" && !grade) { renderNaoVimos(plats); return; }
+  if (grade) { renderGrade(); return; }
 
   const lista = filtrados();
   $("#vazio").hidden = lista.length > 0;
-  $("#fileiras").innerHTML = STATUS.map((st) => {
-    const doStatus = lista.filter((i) => i.status === st);
-    if (!doStatus.length) return "";
-    return `<section class="fileira"><h3>${ROTULOS[st]}</h3><div class="trilho">${doStatus.map(card).join("")}</div></section>`;
-  }).join("");
-  document.querySelectorAll(".card").forEach((c) => c.onclick = () => detalhe(c.dataset.id));
+  const fileira = (titulo, chave, doGrupo, extra) => !doGrupo.length ? "" :
+    `<section class="fileira"><h3><button class="fileira-titulo" data-grade="${esc(chave)}">${esc(titulo)} <span class="ver-todos">Ver todos ›</span></button></h3><div class="trilho">${doGrupo.map((i) => card(i, extra && extra(i))).join("")}</div></section>`;
+  $("#fileiras").innerHTML =
+    STATUS.map((st) => fileira(ROTULOS[st], st, lista.filter((i) => i.status === st))).join("") +
+    fileira("Top do casal", "__top", topCasal(lista), (i) => "Média ★ " + notaMedia(i).toFixed(1).replace(".", ",")) +
+    fileira("Divergência", "__div", divergencia(lista), (i) => "Diferença de " + String(Math.abs(num(i.notaPucca) - num(i.notaGaru))).replace(".", ","));
+  ligarCards();
+  document.querySelectorAll("[data-grade]").forEach((b) => b.onclick = () => abrirGrade(b.dataset.grade));
   completarPosters(lista);
 }
 
+function abrirGrade(chave) {
+  const lista = filtrados();
+  if (chave === "__top") grade = { titulo: "Top do casal", lista: topCasal(lista), extra: (i) => "Média ★ " + notaMedia(i).toFixed(1).replace(".", ",") };
+  else if (chave === "__div") grade = { titulo: "Divergência", lista: divergencia(lista), extra: (i) => "Diferença de " + String(Math.abs(num(i.notaPucca) - num(i.notaGaru))).replace(".", ",") };
+  else grade = { titulo: ROTULOS[chave] || chave, lista: lista.filter((i) => i.status === chave) };
+  render(); window.scrollTo(0, 0);
+}
+function renderGrade() {
+  $("#vazio").hidden = grade.lista.length > 0;
+  $("#fileiras").innerHTML = `
+    <section class="grade-secao">
+      <div class="grade-topo">
+        <button class="btn btn-ghost grade-voltar" id="grade-voltar">‹ Voltar</button>
+        <h3>${esc(grade.titulo)} <span class="grade-conta">${grade.lista.length}</span></h3>
+      </div>
+      <div class="grade">${grade.lista.map((i) => card(i, grade.extra && grade.extra(i))).join("")}</div>
+    </section>`;
+  $("#grade-voltar").onclick = () => { grade = null; render(); };
+  ligarCards();
+  completarPosters(grade.lista);
+}
+function renderNaoVimos(plats) {
+  const lista = naoVimos();
+  const esp = notasEsperadas();
+  $("#vazio").hidden = lista.length > 0;
+  const opcoes = (valores, atual, rotulo) =>
+    `<option value="">${rotulo}</option>` + valores.map((v) => `<option value="${esc(v)}" ${v === atual ? "selected" : ""}>${esc(v)}</option>`).join("");
+  $("#fileiras").innerHTML = `
+    <section class="grade-secao">
+      <div class="grade-topo">
+        <h3>Não vimos <span class="grade-conta">${lista.length}</span></h3>
+        <button class="btn btn-play sortear" id="sortear" ${lista.length ? "" : "disabled"}>Sortear um</button>
+      </div>
+      <div class="nv-filtros">
+        <label>Tipo <select id="nv-tipo">${opcoes(["Filme", "Série", "Anime", "Dorama"], nvTipo, "Todos")}</select></label>
+        <label>Plataforma <select id="nv-plataforma">${opcoes(plats, nvPlataforma, "Todas")}</select></label>
+        <label>Ordenar <select id="nv-ordem">
+          <option value="padrao" ${nvOrdem === "padrao" ? "selected" : ""}>Ordem da lista</option>
+          <option value="esperada" ${nvOrdem === "esperada" ? "selected" : ""}>Nota esperada</option>
+          <option value="titulo" ${nvOrdem === "titulo" ? "selected" : ""}>Título A–Z</option>
+        </select></label>
+      </div>
+      <div class="grade">${lista.map((i) => card(i, "Nota esperada ★ " + esp(i).toFixed(1).replace(".", ","))).join("")}</div>
+    </section>`;
+  $("#nv-tipo").onchange = (e) => { nvTipo = e.target.value; render(); };
+  $("#nv-plataforma").onchange = (e) => { nvPlataforma = e.target.value; render(); };
+  $("#nv-ordem").onchange = (e) => { nvOrdem = e.target.value; render(); };
+  const btn = $("#sortear");
+  if (btn) btn.onclick = () => {
+    const sorteado = lista[Math.floor(Math.random() * lista.length)];
+    if (sorteado) detalhe(sorteado.id, { sorteio: true });
+  };
+  ligarCards();
+  completarPosters(lista);
+}
+
+function ligarCards() {
+  document.querySelectorAll(".card-main").forEach((c) => c.onclick = () => detalhe(c.dataset.id));
+  document.querySelectorAll(".card-ep").forEach((b) => b.onclick = (e) => { e.stopPropagation(); avancarEpisodio(b.dataset.id); });
+}
+function avancarEpisodio(id) {
+  const i = itens.find((x) => x.id === id); if (!i) return;
+  const atual = String(i.temporada || "");
+  const m = atual.match(/EP\s*(\d+)/i);
+  i.temporada = m ? atual.replace(/EP\s*\d+/i, "EP " + (Number(m[1]) + 1)) : (atual && atual !== "Filme" ? atual + " EP 1" : "EP 1");
+  if (i.status !== "Assistindo") i.status = "Assistindo";
+  salvar(); render();
+}
+
 function notaCurta(v) { return num(v) === null ? "sem nota" : "★ " + String(v).replace(".", ","); }
-function card(i) {
+function card(i, extra) {
   const poster = i.poster
-    ? `<div class="poster"><img src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(i.titulo.slice(0, 2).toUpperCase())}'"></div>`
-    : `<div class="poster">${esc(i.titulo.slice(0, 2).toUpperCase())}</div>`;
-  return `<button class="card" data-id="${i.id}" aria-label="${esc(i.titulo)}">${poster}
+    ? `<span class="poster"><img src="${esc(i.poster)}" alt="" loading="lazy" onerror="this.parentNode.textContent='${esc(i.titulo.slice(0, 2).toUpperCase())}'"></span>`
+    : `<span class="poster">${esc(i.titulo.slice(0, 2).toUpperCase())}</span>`;
+  const ep = i.status === "Assistindo" && i.tipo !== "Filme"
+    ? `<button class="card-ep" data-id="${i.id}" aria-label="Marcar próximo episódio de ${esc(i.titulo)}" title="Marcar +1 episódio">+1 EP</button>` : "";
+  return `<div class="card">
+    <button class="card-main" data-id="${i.id}" aria-label="${esc(i.titulo)}">${poster}
     <span class="card-info">
       <b>${esc(i.titulo)}</b>
-      <span class="meta">${esc(i.tipo)}${i.plataforma ? " · " + esc(i.plataforma) : ""}${i.temporada ? " · " + esc(i.temporada) : ""}</span>
+      <span class="meta">${esc(i.tipo)}${i.ano ? " · " + esc(i.ano) : ""}${i.plataforma ? " · " + esc(i.plataforma) : ""}${i.temporada ? " · " + esc(i.temporada) : ""}</span>
       <span class="notas"><span class="${perfil === "Pucca" ? "destaque" : ""}">Pucca ${notaCurta(i.notaPucca)}</span> · <span class="${perfil === "Garu" ? "destaque" : ""}">Garu ${notaCurta(i.notaGaru)}</span></span>
-    </span></button>`;
+      ${extra ? `<span class="card-extra">${esc(extra)}</span>` : ""}
+    </span></button>${ep}</div>`;
 }
 
 const ICONE_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .9 1 1.5 1.8 1L21 13a1.2 1.2 0 0 0 0-2L7.8 2.8C7 2.3 6 2.9 6 3.8Z"/></svg>';
@@ -243,7 +449,7 @@ function linkPlataforma(i) {
   return "https://www.google.com/search?q=" + q + "+assistir";
 }
 
-function detalhe(id) {
+function detalhe(id, opcoes = {}) {
   const i = itens.find((x) => x.id === id); if (!i) return;
   const d = $("#detalhe");
   d.innerHTML = `
@@ -258,6 +464,8 @@ function detalhe(id) {
         <div class="hero-btns">
           <a class="btn btn-play" target="_blank" rel="noopener" href="${linkPlataforma(i)}">${ICONE_PLAY} Assistir${i.plataforma ? " no " + esc(i.plataforma) : ""}</a>
           <a class="btn btn-info" target="_blank" rel="noopener" href="https://rave.io/">Assistir juntos no Rave</a>
+          ${opcoes.sorteio ? '<button class="btn btn-info" id="d-sortear">Sortear outro</button>' : ""}
+          ${i.status === "Assistindo" && i.tipo !== "Filme" ? '<button class="btn btn-info" id="d-ep">+1 episódio</button>' : ""}
         </div>
       </div>
     </div>
@@ -265,10 +473,14 @@ function detalhe(id) {
       <p class="detalhe-meta">
         <span class="match">${esc(ROTULOS[i.status] || i.status)}</span>
         <span>${esc(i.tipo)}</span>
+        ${i.ano ? `<span>${esc(i.ano)}</span>` : ""}
+        ${i.duracao ? `<span>${esc(i.duracao)}</span>` : ""}
+        ${i.episodios ? `<span>${esc(i.episodios)} episódios${i.temporadas ? " · " + esc(i.temporadas) + (i.temporadas > 1 ? " temporadas" : " temporada") : ""}${i.duracaoEpisodio ? " · " + esc(i.duracaoEpisodio) + " por episódio" : ""}</span>` : ""}
         ${i.plataforma ? `<span class="tag">${esc(i.plataforma)}</span>` : ""}
         ${i.temporada ? `<span>${esc(i.temporada)}</span>` : ""}
         ${i.data ? `<span>Concluído em: ${esc(i.data)}</span>` : ""}
       </p>
+      ${i.sinopse ? `<p class="detalhe-sinopse">${esc(i.sinopse)}</p>` : ""}
       <p class="detalhe-notas">
         <span class="${perfil === "Pucca" ? "destaque" : ""}">Pucca: <b>${estrelas(i.notaPucca)}</b></span><br>
         <span class="${perfil === "Garu" ? "destaque" : ""}">Garu: <b>${estrelas(i.notaGaru)}</b></span>
@@ -283,9 +495,18 @@ function detalhe(id) {
       </div>
     </div>
     </div>`;
-  d.showModal();
+  if (!d.open) d.showModal();
+  d.querySelector(".modal-scroll").scrollTop = 0;
   d.querySelector("#d-fechar").onclick = () => d.close();
   d.querySelector("#d-editar").onclick = () => { d.close(); editar(i); };
+  const btnSortear = d.querySelector("#d-sortear");
+  if (btnSortear) btnSortear.onclick = () => {
+    const lista = naoVimos().filter((x) => x.id !== i.id);
+    const outro = lista[Math.floor(Math.random() * lista.length)];
+    if (outro) detalhe(outro.id, { sorteio: true });
+  };
+  const btnEp = d.querySelector("#d-ep");
+  if (btnEp) btnEp.onclick = () => { avancarEpisodio(i.id); detalhe(i.id, opcoes); };
 }
 
 /* Modais: fechar tocando fora (backdrop) e com Esc, sem perder o que foi digitado */
@@ -352,7 +573,7 @@ function importarTexto(texto) {
       plataforma: c[10] || "", data: c[11] || "", poster: ""
     };
     const existente = itens.findIndex((x) => x.titulo.toLowerCase() === item.titulo.toLowerCase() && x.tipo === item.tipo);
-    if (existente >= 0) itens[existente] = { ...itens[existente], ...item, id: itens[existente].id };
+    if (existente >= 0) itens[existente] = { ...itens[existente], ...item, id: itens[existente].id, poster: itens[existente].poster || "" };
     else itens.push(item);
     ok++;
   }
@@ -393,4 +614,30 @@ function exportarDados() {
 }
 document.querySelectorAll('[data-acao="exportar"]').forEach((b) => b.onclick = exportarDados);
 
+/* Instalar como aplicativo: botão visível só quando o navegador permite */
+let promptInstalar = null;
+addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  promptInstalar = e;
+  $("#instalar").hidden = false;
+  $("#instalar-menu").hidden = false;
+});
+async function instalarApp() {
+  fecharMenu();
+  if (!promptInstalar) return;
+  promptInstalar.prompt();
+  await promptInstalar.userChoice.catch(() => {});
+  promptInstalar = null;
+  $("#instalar").hidden = true;
+  $("#instalar-menu").hidden = true;
+}
+$("#instalar").onclick = instalarApp;
+$("#instalar-menu").onclick = instalarApp;
+addEventListener("appinstalled", () => {
+  promptInstalar = null;
+  $("#instalar").hidden = true;
+  $("#instalar-menu").hidden = true;
+});
+
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+puxarSync();

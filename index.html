@@ -9,7 +9,7 @@
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" href="assets/icones/icon-192.png">
 <link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png">
-<link rel="stylesheet" href="catalogo.css?v=8">
+<link rel="stylesheet" href="catalogo.css?v=9">
 </head>
 <body>
 <section id="abertura" class="screen active" aria-label="Abertura Cinema PG">
@@ -43,6 +43,7 @@
       <button data-tipo="Série">Séries</button>
       <button data-tipo="Anime">Animes</button>
       <button data-tipo="Dorama">Doramas</button>
+      <button data-tipo="NaoVimos">Não vimos</button>
     </nav>
     <div class="top-actions">
       <div class="busca-box" id="busca-box">
@@ -54,6 +55,7 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.4 5 12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4L12 13.4 6.4 19 5 17.6 10.6 12 5 6.4Z"/></svg>
         </button>
       </div>
+      <button class="instalar-btn" id="instalar" hidden>Instalar app</button>
       <button class="icon-btn" id="novo" title="Adicionar título" aria-label="Adicionar título">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6Z"/></svg>
       </button>
@@ -65,6 +67,7 @@
           <button data-acao="novo">Adicionar título</button>
           <button data-acao="importar" id="importar-abrir">Importar da planilha</button>
           <button data-acao="exportar" id="exportar">Exportar dados</button>
+          <button id="instalar-menu" hidden>Instalar como aplicativo</button>
           <label class="perfil-menu-filtro">Plataforma
             <select id="filtro-plataforma" aria-label="Filtrar por plataforma"><option value="">Todas</option></select>
           </label>
@@ -80,7 +83,7 @@
 
   <section class="dashboard" id="dashboard" aria-label="Totais por tipo"></section>
   <footer>
-    <p>Dados salvos neste aparelho (navegador). Exporte pelo menu do perfil para fazer backup ou levar para outro aparelho.</p>
+    <p id="sync-status">Dados salvos neste aparelho. Exporte pelo menu do perfil para fazer backup.</p>
     <p class="footer-acoes">
       <button data-acao="importar">Importar da planilha</button>
       <button data-acao="exportar">Exportar dados</button>
@@ -143,7 +146,7 @@
   </div>
 </dialog>
 
-<script src="dados.js?v=8"></script>
-<script src="catalogo.js?v=8"></script>
+<script src="dados.js?v=9"></script>
+<script src="catalogo.js?v=9"></script>
 </body>
 </html>

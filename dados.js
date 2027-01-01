@@ -1,8 +1,8 @@
 /* Base inicial do catálogo: 105 títulos reais migrados da planilha CinemaPG.xlsx
    (aba Lista, colunas A:L) em 31/12/2026. Nenhum título inventado.
-   Pôsteres reais buscados em tempo de build em fontes públicas sem chave
-   (iTunes/Apple, TVmaze, Jikan/MyAnimeList); sem casamento seguro, poster fica vazio
-   e o card usa as iniciais como fallback. */
+   Pôsteres reais (TMDB/TVmaze) e metadados do TMDB (ano, sinopse, duração,
+   episódios) gravados em tempo de build só com casamento exato de pôster;
+   sem casamento seguro, o campo fica ausente. */
 window.CINEMAPG_SEED = [
   {
     "id": "seed-001",
@@ -16,7 +16,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/i0i7kGDrArtM1sCd8niZDC7iboV.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/i0i7kGDrArtM1sCd8niZDC7iboV.jpg",
+    "ano": 2020,
+    "sinopse": "Um gamer e seus dois amigos são transportados para uma versão paralela de Tóquio, onde precisam participar de diversos jogos mortais caso queiram sobreviver.",
+    "episodios": 22,
+    "temporadas": 3
   },
   {
     "id": "seed-002",
@@ -30,7 +34,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/9FPx4MdIPsmbkXM0W1f23u1aoIC.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/9FPx4MdIPsmbkXM0W1f23u1aoIC.jpg",
+    "ano": 2012,
+    "sinopse": "Ellison (Ethan Hawke) é um escritor de romances policias que acaba de se mudar com a família. No sótão da nova casa ele descobre antigos rolos de filme, que trazem imagens de pessoas sendo mortas. Intrigado com o que elas representam e com um estranho símbolo presente nas imagens, ele e sua família logo passam a correr sério risco de morte.",
+    "duracao": "1h 50min"
   },
   {
     "id": "seed-003",
@@ -44,7 +51,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "04/06/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/h0st50VJ755VG1kzSc2FgwtDHdk.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/h0st50VJ755VG1kzSc2FgwtDHdk.jpg",
+    "ano": 2004,
+    "sinopse": "Henry Roth vive uma vida invejável em um paraíso havaiano, passando todas as noites com turistas exuberantes à procura de diversão na ilha. É uma bela vida, sem compromissos... até que ele conhece Lucy. Ele e Lucy se dão bem desde o início, mas, no dia seguinte, ela age como se não o conhecesse. Será que ele está levando o troco por todos os anos de cafajeste ou o quê? Na verdade, Lucy sofre de perda de memória recente, então, à noite, todo o seu dia é apagado de sua mente. Mas um homem apaixonado irá tentar de tudo para conquistar a mulher dos seus sonhos, e se isso significa ter que encontrar jeitos criativos de conquistá-la todos os dias, então Henry topa o desafio.",
+    "duracao": "1h 39min"
   },
   {
     "id": "seed-004",
@@ -58,7 +68,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/tw0i3kkmOTjDjGFZTLHKhoeXVvA.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/tw0i3kkmOTjDjGFZTLHKhoeXVvA.jpg",
+    "ano": 2024,
+    "sinopse": "Depois de sofrer uma série de eventos paranormais, uma família rica que vive em Los Angeles convoca uma jovem dupla de xamãs em ascensão, Hwa Rim e Bong Gil, para salvar o recém-nascido da família. Assim que eles chegam, Hwa Rim sente que uma sombra escura de seu ancestral se apoderou da família em um chamado 'Chamado Grave'. Para exumar o túmulo e socorrer o ancestral, Hwa Rim busca a ajuda do geomante de primeira linha Sang Deok e do agente funerário Yeong Geun. Para sua consternação, os quatro encontram o túmulo em um local sombrio em uma vila remota na Coreia. Sem saber das consequências, a exumação é realizada, desencadeando uma força malévola enterrada por baixo.",
+    "duracao": "2h 13min"
   },
   {
     "id": "seed-005",
@@ -72,7 +85,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Crunchyroll",
     "data": "18/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/xDOSdE5NbXR0m82zfSVD8K3fRhg.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/xDOSdE5NbXR0m82zfSVD8K3fRhg.jpg",
+    "ano": 2019,
+    "sinopse": "Shinra e seus companheiros estão prontos para entrar para a Brigada de Incêndio para impedir que os demônios flamejantes, chamados de Infernais, incendeiem toda a cidade!",
+    "episodios": 73,
+    "temporadas": 3,
+    "duracaoEpisodio": "24min"
   },
   {
     "id": "seed-006",
@@ -86,7 +104,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/zQhjMsdk27gQOgHxPx3wuYVaq8L.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/zQhjMsdk27gQOgHxPx3wuYVaq8L.jpg",
+    "ano": 2000,
+    "sinopse": "Kagome Higurashi, uma estudante do ensino médio, é acidentalmente transportada para o Japão Feudal. Lá, ela une forças com um meio-youkai chamado Inuyasha para recuperar os fragmentos de uma joia sagrada.",
+    "episodios": 193,
+    "temporadas": 2,
+    "duracaoEpisodio": "24min"
   },
   {
     "id": "seed-007",
@@ -100,7 +123,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/3kfqfvgS6Ejs3J1MHO7NiHJ8g1b.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/3kfqfvgS6Ejs3J1MHO7NiHJ8g1b.jpg",
+    "ano": 2015,
+    "sinopse": "Elliot é um jovem programador que sofre de uma desordem que o torna anti-social. Acreditando que a única forma de se conectar com as pessoas é hackeando suas vidas, ele alia seu conhecimento ao fato de trabalhar em uma empresa de segurança online para proteger aqueles que ele ama daqueles que tentam, de alguma forma, prejudicá-los. Suas atividades chamam a atenção de Mr. Robot, um misterioso anarquista que convida Elliot a fazer parte de uma organização que atua na ilegalidade com o objetivo de derrubar as corporações americanas.",
+    "episodios": 45,
+    "temporadas": 4
   },
   {
     "id": "seed-008",
@@ -114,7 +141,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "NUNCA",
-    "poster": "https://image.tmdb.org/t/p/w500/bJ0SNoD0DchXo5nH3N81ABIe3H.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/bJ0SNoD0DchXo5nH3N81ABIe3H.jpg",
+    "ano": 2008,
+    "sinopse": "Patrick Jane é famoso por sua habilidade de alta percepção de tudo que está ao seu redor. Ele já quase foi uma celebridade, alegando ser médium vidente, mas agora admite que fingia ter poderes paranormais. Com sua grande habilidade de observação, Patrick trabalha como consultor independente para as autoridades da Califórnia, resolvendo um número considerável de crimes complicados.",
+    "episodios": 151,
+    "temporadas": 7
   },
   {
     "id": "seed-009",
@@ -128,7 +159,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/aesLt9fsKSA6KCgGxA60VVxjtLk.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/aesLt9fsKSA6KCgGxA60VVxjtLk.jpg",
+    "ano": 2023,
+    "sinopse": "O jovem pirata Monkey D. Luffy veste o chapéu de palha e, com sua tripulação atrapalhada, zarpa em uma jornada épica nesta adaptação em live-action do popular mangá.",
+    "episodios": 17,
+    "temporadas": 3
   },
   {
     "id": "seed-010",
@@ -142,7 +177,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/8mAyDNSCZDiejPTm4lwgbztut7y.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/8mAyDNSCZDiejPTm4lwgbztut7y.jpg",
+    "ano": 2021,
+    "sinopse": "Wanda Maximoff  e Visão, um casal de super-heróis com uma vida perfeita, que começa a suspeitar que nem tudo é o que parece.",
+    "episodios": 9,
+    "temporadas": 1
   },
   {
     "id": "seed-011",
@@ -156,7 +195,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/pWvFmCtePO9Oq7s89dDBFGWSkb4.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/pWvFmCtePO9Oq7s89dDBFGWSkb4.jpg",
+    "ano": 2017,
+    "sinopse": "Um pistoleiro chamado Roland Deschain percorre o mundo em busca da famosa Torre Negra, prédio mágico que está prestes a desaparecer. Essa busca envolve uma intensa perseguição ao poderoso Homem de Preto, passagens entre tempos diferentes, encontros intensos e confusões entre o real e o imaginário. Baseado na obra literária homônima de Stephen King.",
+    "duracao": "1h 35min"
   },
   {
     "id": "seed-012",
@@ -170,7 +212,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/i30zp0HtZ7FicUn065xrhnYKN90.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/i30zp0HtZ7FicUn065xrhnYKN90.jpg",
+    "ano": 2023,
+    "sinopse": "Percy Jackson terá uma missão perigosa. Enquanto enfrenta monstros e engana deuses, ele terá uma jornada através dos EUA para devolver o raio-mestre de Zeus e impedir uma guerra iminente. Com a ajuda de seus colegas de missão, Annabeth e Grover, a jornada de Percy o deixará mais próximo das respostas das seguintes perguntas: \"como se encaixar num mundo onde ele se sente deslocado?\" e \"qual será o seu futuro?\".",
+    "episodios": 24,
+    "temporadas": 3
   },
   {
     "id": "seed-013",
@@ -184,7 +230,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/rKaaYM4CtuJZFdOA0SZWbaMNHbn.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/rKaaYM4CtuJZFdOA0SZWbaMNHbn.jpg",
+    "ano": 2001,
+    "sinopse": "Um investigador da polícia se infiltra em uma turma de rachas suspeita de roubar caminhões, mas acaba apaixonando-se pela irmã do líder.",
+    "duracao": "1h 44min"
   },
   {
     "id": "seed-014",
@@ -198,7 +247,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/qSpPMt3DK9wylDaxd0kRdbo9JM2.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/qSpPMt3DK9wylDaxd0kRdbo9JM2.jpg",
+    "ano": 1998,
+    "sinopse": "Seth é um anjo que vaga pela Terra consolando aqueles que estão com problemas. Maggie é uma cirurgiã prática e racional que se abala ao perder um paciente, aparentemente, sem motivo algum. No fundo de seu coração, ela sente a presença de algo divino, mas se recusa a acreditar em qualquer coisa que não pode explicar logicamente. Até que a força do destino une Maggie e Seth em um amor poderoso e irresistível. Um amor tão forte que faz com que Seth abra mão da sua imortalidade, enquanto Maggie abre seu coração aos mistérios da vida.",
+    "duracao": "1h 54min"
   },
   {
     "id": "seed-015",
@@ -212,7 +264,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/huwNCvLZMET25n6QuOG7e1VwHss.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/huwNCvLZMET25n6QuOG7e1VwHss.jpg",
+    "ano": 2004,
+    "sinopse": "Joel se surpreende ao saber que seu amor verdadeiro, Clementine, o apagou completamente de sua memória. Ele decide fazer o mesmo, mas muda de ideia. Preso dentro da própria mente enquanto os especialistas se mantêm ocupados em seu apartamento, Joel precisa avisá-los para parar.",
+    "duracao": "1h 48min"
   },
   {
     "id": "seed-016",
@@ -240,7 +295,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/03/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/7CLiGJbAlJNlbMbgeVbLhaEx8XD.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/7CLiGJbAlJNlbMbgeVbLhaEx8XD.jpg",
+    "ano": 2006,
+    "sinopse": "Rose, uma mãe desesperada leva sua filha adotiva, Sharon, para a cidade de Silent Hill na tentativa de curá-la de seu sofrimento. Após um violento acidente de carro, Sharon desaparece e Rose começa sua busca desesperada para recuperá-la. Ela entra em uma neblina de cinzas e vai de encontro ao terrível segredo da cidade. Perseguida por grotescas criaturas deformadas e outras pessoas da cidade presas em um permanente purgatório, Rose começa a desvendar a verdade por trás do apocalíptico desastre que queimou a cidade há 30 anos.",
+    "duracao": "2h 5min"
   },
   {
     "id": "seed-018",
@@ -254,7 +312,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/03/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/7936Tglq1tM3eMXpssyrn0CxjeD.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/7936Tglq1tM3eMXpssyrn0CxjeD.jpg",
+    "ano": 2012,
+    "sinopse": "A jovem Heather Mason passou a vida fugindo, ao lado do pai, de forças que ambos nunca compreenderam muito bem. Mas quando seu pai desaparece misteriosamente, a jovem se depara com uma estranha e terrível realidade que guarda respostas sobre os pesadelos que a infernizam desde a sua infância. Não demora até que Heather descubra que não é a pessoa que imaginava ser, com a ameaça de ficar aprisionada em sofrimento eterno para sempre.",
+    "duracao": "1h 34min"
   },
   {
     "id": "seed-019",
@@ -268,7 +329,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "01/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/mRbdOe5vMnY3HXxLnWgRFJHbCPs.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/mRbdOe5vMnY3HXxLnWgRFJHbCPs.jpg",
+    "ano": 2026,
+    "sinopse": "Quando uma carta misteriosa chama James de volta a Silent Hill em busca de seu verdadeiro amor, ele encontra uma cidade antes reconhecível, transformada por um mal desconhecido. À medida que James se aprofunda na escuridão, ele encontra figuras aterrorizantes, tanto familiares quanto novas, e começa a questionar sua própria sanidade enquanto luta para entender a realidade e se manter firme por tempo suficiente para salvar seu amor perdido.",
+    "duracao": "1h 46min"
   },
   {
     "id": "seed-020",
@@ -282,7 +346,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/hI5AhxFTSFabTG7Fvhczyb5ZIh8.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hI5AhxFTSFabTG7Fvhczyb5ZIh8.jpg",
+    "ano": 2008,
+    "sinopse": "Conta a história dos artesões estudantes de uma Escola Técnica Shinigami. Cada um tem uma arma diferente que é também o seu parceiro. Todos os estudantes e armas vão as aulas e tem dever de casa para fazer. O dever de casa normalmente consiste em capturar uma certa alma ou manter a paz no Mundo. Cada artesão tenta ajudar da melhor forma possível o seu companheiro e arma, para fazê-lo tornar-se uma \"Death Scyte\" e para isso a arma deve comer 99 ovos de Kishin e a alma de uma bruxa.",
+    "episodios": 51,
+    "temporadas": 1,
+    "duracaoEpisodio": "25min"
   },
   {
     "id": "seed-021",
@@ -296,7 +365,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Crunchyroll",
     "data": "12/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/aFcv9zeJtSbJHSYUlQCOQYV3Gio.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/aFcv9zeJtSbJHSYUlQCOQYV3Gio.jpg",
+    "ano": 2016,
+    "sinopse": "Kageyama Shigeo, o \"Mob\", é um garoto que não leva muito jeito pra se expressar, mas que é um poderoso telepata. Decidido a levar uma vida normal, Mob suprime seus poderes extrasensoriais, mas quando suas emoções atingem um pico de 100%, algo terrível lhe acontece!\n\nRodeado de falsos telepatas, espíritos do mal e misteriosas organizações, como Mob reagirá? Que decisões ele vai tomar?",
+    "episodios": 37,
+    "temporadas": 3,
+    "duracaoEpisodio": "24min"
   },
   {
     "id": "seed-022",
@@ -310,7 +384,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/l6jn53LMu07uPt8A42JWIKi1Beb.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/l6jn53LMu07uPt8A42JWIKi1Beb.jpg",
+    "ano": 2012,
+    "sinopse": "Num futuro distante, boa parte da população é controlada por um regime totalitário, que relembra esse domínio realizando um evento anual – e mortal – entre os 12 distritos sob sua tutela. Para salvar sua irmã caçula, a jovem Katniss Everdeen se oferece como voluntária para representar seu distrito na competição e acaba contando com a companhia de Peeta Melark, desafiando não só o sistema dominante, mas também a força dos outros oponentes.",
+    "duracao": "2h 22min"
   },
   {
     "id": "seed-023",
@@ -324,7 +401,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/m1lky5ftnhLRpkoYWKssH8qvlRU.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/m1lky5ftnhLRpkoYWKssH8qvlRU.jpg",
+    "ano": 2013,
+    "sinopse": "Após saírem vencedores da última edição dos Jogos Vorazes, as atitudes desafiadoras de Katniss e Peeta acabam inspirando uma rebelião contra a opressiva Capital. No entanto, os dois são obrigados a participarem de uma edição especial do torneio, o Massacre Quaternário, que acontece apenas a cada 25 anos, e reúne vencedores das edições anteriores.",
+    "duracao": "2h 26min"
   },
   {
     "id": "seed-024",
@@ -338,7 +418,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/hekpVNWOROZm57RS4OLW0ySkxx9.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hekpVNWOROZm57RS4OLW0ySkxx9.jpg",
+    "ano": 2014,
+    "sinopse": "Após sobreviver à temível arena dos Jogos Vorazes, Katniss Everdeen está desanimada e destruída. Depois que a Capital reduziu o Distrito 12 a destroços, ela se refugiou no Distrito 13. Peeta Mellark foi submetido a uma lavagem cerebral, e agora está sob o domínio de Snow. Então, a presidência quer que Katniss lidere uma \"resistência\" e mobilize a população em uma empreitada que irá colocá-la no centro da trama para desmascarar Snow.",
+    "duracao": "2h 3min"
   },
   {
     "id": "seed-025",
@@ -352,7 +435,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Crunchyroll",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/hqOIldYJTq8eI1APi4tx4rZuiHe.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hqOIldYJTq8eI1APi4tx4rZuiHe.jpg",
+    "ano": 2016,
+    "sinopse": "Saiki Kusuo tem uma grande variedade de poderes sob seu comando, incluindo telepatia e telecinese. Isso pode parecer incrível, mas na experiência de Kusuo, super poderes não são tudo que deviam ser. Ele tenta ter uma vida normal, apesar de suas habilidades irritantes.",
+    "episodios": 48,
+    "temporadas": 2,
+    "duracaoEpisodio": "23min"
   },
   {
     "id": "seed-026",
@@ -366,7 +454,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/zXfQcdTx0jxbH5Atpwjvb5z5VjE.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/zXfQcdTx0jxbH5Atpwjvb5z5VjE.jpg",
+    "ano": 2019,
+    "sinopse": "Estranhos rumores sobre a doença do rei deixam todos aterrorizados. Agora, o príncipe herdeiro é a única esperança contra a misteriosa epidemia.",
+    "episodios": 12,
+    "temporadas": 2
   },
   {
     "id": "seed-027",
@@ -380,7 +472,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "3",
     "plataforma": "Netflix",
     "data": "19/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/4ObTwWSADRETMEqrlpXiubZrOc1.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/4ObTwWSADRETMEqrlpXiubZrOc1.jpg",
+    "ano": 2011,
+    "sinopse": "Josh e Renai se mudam com a família para uma casa maior. Lá, o filho Dalton sofre um estranho acidente e entra em coma. Enquanto eles tentam salvar o menino, entidades malignas atormentam a família.",
+    "duracao": "1h 43min"
   },
   {
     "id": "seed-028",
@@ -394,7 +489,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "20/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/9NyTTmE6H1qUcmx4bNxF6R8CTil.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/9NyTTmE6H1qUcmx4bNxF6R8CTil.jpg",
+    "ano": 2013,
+    "sinopse": "Renai e Josh Lambert estão prontos para suas vidas voltarem ao normal, mas não sabem que Josh está possuído. A fim de derrotar as forças malévolas em torno deles, Lorraine Lambert e seus amigos investigam o passado para salvar o futuro da família.",
+    "duracao": "1h 46min"
   },
   {
     "id": "seed-029",
@@ -408,7 +506,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4,5",
     "plataforma": "Netflix",
     "data": "20/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/6qzaF7IH9pYg2wOiOwfyf9thRkt.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/6qzaF7IH9pYg2wOiOwfyf9thRkt.jpg",
+    "ano": 2015,
+    "sinopse": "Vítima de uma entidade sobrenatural perigosa, a adolescente Quinn Brenner busca a ajuda da médium Elise Rainier, que por meio de suas habilidades paranormais descobre a existência de um demônio com sede de almas humanas.",
+    "duracao": "1h 37min"
   },
   {
     "id": "seed-030",
@@ -422,7 +523,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "Netflix",
     "data": "22/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/bQuliBxybV8qrnuIz8ByiCyr5b6.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/bQuliBxybV8qrnuIz8ByiCyr5b6.jpg",
+    "ano": 2018,
+    "sinopse": "A Doutora Elise Rainier é chamada para resolver o caso de uma assombração no Novo México, localizada justamente na casa em que ela passou a infância. Enquanto tenta resolver o caso do morador de sua antiga casa, ela será obrigada a confrontar vários fantasmas e demônios de sua infância, alguns literais. Ao lado de Specs e Tucker, Elise se depara com seu caso mais pessoal.",
+    "duracao": "1h 40min"
   },
   {
     "id": "seed-031",
@@ -436,7 +540,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Netflix",
     "data": "22/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/6lp4uDxLqLEw1CzW1SUOYJ3zdKD.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/6lp4uDxLqLEw1CzW1SUOYJ3zdKD.jpg",
+    "ano": 2023,
+    "sinopse": "Josh Lambert segue para o leste para deixar seu filho, Dalton, na faculdade. Mas demônios reprimidos do passado voltam repentinamente para assombrar os dois.",
+    "duracao": "1h 47min"
   },
   {
     "id": "seed-032",
@@ -450,7 +557,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Netflix",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/8IEzyoBOCbKIvJ9DMwHgceJkNsP.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/8IEzyoBOCbKIvJ9DMwHgceJkNsP.jpg",
+    "ano": 2026,
+    "sinopse": "Um trio de criminosos se infiltra em um bairro tranquilo e força uma nova família a entrar no plano astral, onde descobrem uma verdade aterradora: o Além está se infiltrando no mundo real.",
+    "duracao": "1h 46min"
   },
   {
     "id": "seed-033",
@@ -464,7 +574,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg",
+    "ano": 2010,
+    "sinopse": "O bandido mais procurado do reino, Flynn Rider, se esconde em uma torre e imediatamente se torna prisioneiro de Rapunzel, residente de longa data do local. Dona de cabelos dourados mágicos com 21 metros de comprimento, ela está trancada há anos e quer, desesperadamente, a liberdade. A adolescente determinada faz um acordo com o rapaz, e, juntos, partem para uma aventura emocionante.",
+    "duracao": "1h 41min"
   },
   {
     "id": "seed-034",
@@ -478,7 +591,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Disney+",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/8JkXzfzwpZNZV72vSbG5c3Vn6Tt.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/8JkXzfzwpZNZV72vSbG5c3Vn6Tt.jpg",
+    "ano": 2017,
+    "sinopse": "Moradora de uma pequena aldeia francesa, Bela tem o pai capturado pela Fera e decide entregar sua vida ao estranho ser em troca da liberdade do progenitor. No castelo ela conhece objetos mágicos e descobre que a Fera é na verdade um príncipe que precisa de amor para voltar à forma humana.",
+    "duracao": "2h 9min"
   },
   {
     "id": "seed-035",
@@ -492,7 +608,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "Prime video",
     "data": "30/04/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/dipKX3GZj0vear7UNbldc7jgskE.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/dipKX3GZj0vear7UNbldc7jgskE.jpg",
+    "ano": 1996,
+    "sinopse": "Ashtray agora é um homem e está de volta ao violento bairro de Los Angeles, onde cresceu, para morar com o pai, que por alguma misteriosa razão tem quase a mesma idade do filho. Lá reencontra personagens igualmente incomuns, como o primo que se intitula O Maior Pesadelo da América e o animado Crazy Legs, que mesmo preso a uma cadeira de rodas sonha tornar-se bailarino. E ainda por cima se enrola com Daishiki, uma jovem bastante disposta a ensinar-lhe tudo o que sabe em matéria de amor, enquanto na rua os tiroteios fazem uma confusa mãe chorar pelo defunto errado..",
+    "duracao": "1h 24min"
   },
   {
     "id": "seed-036",
@@ -506,7 +625,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/2Qi13G9tjRtCBeT6Lsw9jY45EES.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/2Qi13G9tjRtCBeT6Lsw9jY45EES.jpg",
+    "ano": 2013,
+    "sinopse": "Malcolm e Kisha se mudam para a casa dos sonhos, mas logo percebem que não estão sozinhos. Não porque a casa seja assombrada, mas porque Kisha está possuída por demônios. Para salvá-la, Malcolm contrata um grupo de paranormais.",
+    "duracao": "1h 26min"
   },
   {
     "id": "seed-037",
@@ -520,7 +642,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "Prime video",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/5npjz2n8ljXvROQev3sbSSAlVMI.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/5npjz2n8ljXvROQev3sbSSAlVMI.jpg",
+    "ano": 2014,
+    "sinopse": "Malcolm (Marlon Wayans) está tentando reiniciar a vida ao lado de outra mulher, Megan (Jaime Pressly), juntamente com os dois filhos dela, Becky (Ashley Rickards) e Wyatt (Steele Stebbins). Juntos, eles se mudam para uma nova casa. Ele, para variar, permanece com a mania de filmar tudo o que acontece à sua volta, com diversas câmeras. Entretanto, não demora muito para que Malcolm volte a ser afetado por acontecimentos sobrenaturais, especialmente quando inicia um caso com uma estranha boneca.",
+    "duracao": "1h 27min"
   },
   {
     "id": "seed-038",
@@ -534,7 +659,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/daorfyZdHkI44vuf3DVDbmJkYQI.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/daorfyZdHkI44vuf3DVDbmJkYQI.jpg",
+    "ano": 2000,
+    "sinopse": "Depois do assassinato de uma bela colega de classe, um grupo de adolescentes desorientados descobre que há um assassino entre eles. A heroína Cindy Campbell e a sua turma de amigos mauricinhos e patricinhas, tentam se proteger do perigo... Mas uma reporter irritante, Gail Hailstorm, simplesmente não os deixa em paz! Parece familiar? Talvez sim, mas essa história repleta de reviravoltas e surpresas horripilantes e humor ultrajante extrapola no gênero de horror e ação.",
+    "duracao": "1h 31min"
   },
   {
     "id": "seed-039",
@@ -548,7 +676,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/549UoU38uoikbqgXG09rkkfIEWf.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/549UoU38uoikbqgXG09rkkfIEWf.jpg",
+    "ano": 2001,
+    "sinopse": "Brincando com o terror, o professor Oldman e Dwight seu assistente, preparam um final de semana hilariante e super especial. Um experiência sobre exorcismo, onde Cindy e \"aquele\" grupo de jovens malucos e assustados deverão ficar sem dormir. A incrível arapuca terá lugar na \"Casa do Inferno\", um casarão mal-assombrado afastado da cidade, e onde não falta nem o repulsivo mordono sempre presente nas melhores histórias de terror. Como alvos desta comédia escrachada, encontramos \"O Exorcista\", \"Poltergeist\", \"A Casa da Colina\", \"Revelação\" e até mesmo \"As Panteras\" e \"Missão Impossível 2\". Agora muito mais engraçado. Imperdível!",
+    "duracao": "1h 22min"
   },
   {
     "id": "seed-040",
@@ -562,7 +693,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/y14q7jWS0vH8ZuWPS1v8t8qCmBO.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/y14q7jWS0vH8ZuWPS1v8t8qCmBO.jpg",
+    "ano": 2003,
+    "sinopse": "Tudo começa quando a apresentadora de telejornal Cindy Campbell descobre uma série de terríveis acontecimentos que ameaçam o planeta, envolvendo invasores extraterrestres, vídeos assassinos, assustadores círculos de plantações, profecias sobre o Escolhido, crianças com olhares sinistros, rappers brancos ambiciosos e até mesmo uma discussão com Michael Jackson.",
+    "duracao": "1h 24min"
   },
   {
     "id": "seed-041",
@@ -576,7 +710,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/eJj5z94NtIn2iVPWFWcrzdqgtaR.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/eJj5z94NtIn2iVPWFWcrzdqgtaR.jpg",
+    "ano": 2006,
+    "sinopse": "Mais uma continuação da franquia de filmes que faz sátiras das produções mais recentes de terror, como \"Jogos Mortais\" e \"O Grito\". Desta vez, duas jovens tentam salvar o mundo de uma invasão alienígena.",
+    "duracao": "1h 23min"
   },
   {
     "id": "seed-042",
@@ -590,7 +727,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/xx8Lw28eJGEn8QyQVQExuIBDo3z.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/xx8Lw28eJGEn8QyQVQExuIBDo3z.jpg",
+    "ano": 2013,
+    "sinopse": "O novo filme da franquia mais politicamente incorreta do cinema inclui paródias dos filmes \"Atividade Paranormal\", \"Mama\", \"A Entidade\", \"A Morte do Demônio\", \"A Origem\", \"Cisne Negro\" e outras referências da cultura pop.",
+    "duracao": "1h 26min"
   },
   {
     "id": "seed-043",
@@ -604,7 +744,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/y9yJd2qIIwhZcllHeKHsz5eRvNr.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/y9yJd2qIIwhZcllHeKHsz5eRvNr.jpg",
+    "ano": 2026,
+    "sinopse": "Vinte e seis anos depois de escaparem de um assassino mascarado suspeitosamente familiar, o Quarteto Fantástico está de volta à mira do criminoso, e nenhuma propriedade intelectual de filmes de terror está a salvo.",
+    "duracao": "1h 35min"
   },
   {
     "id": "seed-044",
@@ -618,7 +761,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "2",
     "plataforma": "RT",
     "data": "06/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/dCdXagFYR7WwaHuVmZgzw4F0KpP.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/dCdXagFYR7WwaHuVmZgzw4F0KpP.jpg",
+    "ano": 1983,
+    "sinopse": "Cinco estudantes da Universidade de Michigan decidem passar um final de semana em uma casa isolada. Lá eles encontram o livro dos mortos, um documento que data da época da Babilônia e que está relacionado ao livro dos mortos egípcio. Enquanto vasculham a casa os amigos gravam em fita alguns encantamentos demoníacos, escritos no livro. A partir de então eles são possuídos por espíritos, um a um. O primeiro alvo é Cheryl, brutalmente estuprada pelas forças do mal. Ash, seu irmão, resolve levá-la a uma cidade próxima, mas descobre que a única ponte que leva ao local está destruída. Logo a transformação de Cheryl em demônio é concluída, resultando em seu ataque aos amigos.",
+    "duracao": "1h 25min"
   },
   {
     "id": "seed-045",
@@ -632,7 +778,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "2",
     "plataforma": "RT",
     "data": "09/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/gnaDXTfRlTrQ5gYhpEFJKlGuNmA.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/gnaDXTfRlTrQ5gYhpEFJKlGuNmA.jpg",
+    "ano": 1987,
+    "sinopse": "Ash leva sua namorada Linda até uma casa abandonada, onde encontra uma fita de áudio abandonada por um professor. Ash coloca a fita para tocar, ouvindo citações do livro dos mortos. Os encantamentos despertam as forças do mal na floresta ao lado, que transformam Linda em um monstruoso Deadite. O objetivo é fazer o mesmo com Ash, mas ele recebe a ajuda da filha do professor, de um mecânico que trabalhava com ele e sua namorada.",
+    "duracao": "1h 24min"
   },
   {
     "id": "seed-046",
@@ -646,7 +795,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "10/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/l9f2prMV3b9VtyZRIFHZ6gSfWdD.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/l9f2prMV3b9VtyZRIFHZ6gSfWdD.jpg",
+    "ano": 1992,
+    "sinopse": "Ash é enviado para o ano 1300 A.C., por ser considerado o profeta que encontrará o livro dos mortos e livrará a população do terror dos Deadites. Porém antes que as pessoas saibam o real objetivo de sua viagem ele é capturado, por ser considerado um espião de um reino rival. Após se libertar, Ash parte em busca do livro. Ao encontrá-lo ele diz as palavras erradas, de forma que possa retornar ao presente. Só que esta tentativa desperta o exército dos mortos, que tem como líder uma contraparte do próprio Ash.",
+    "duracao": "1h 36min"
   },
   {
     "id": "seed-047",
@@ -660,7 +812,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "14/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/7b2oD1oxUxdDft486Q7oPNPzMlf.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/7b2oD1oxUxdDft486Q7oPNPzMlf.jpg",
+    "ano": 2013,
+    "sinopse": "Um chalé abandonado. Uma antiga maldição. Um mal implacável. Os produtores originais se reúnem para apresentar uma genuinamente aterrorizante reinvenção de suas obras-primas de horror. Para ajudar Mia a se livrar das drogas, cinco amigos se isolam em um chalé na floresta. Quando descobrem o Livro dos Mortos, eles inconscientemente invocam demônios adormecidos. A partir deste acontecimento, os jovens, um após outro, vão sendo possuídos. Cabe a David, irmão de Mia, lutar pela sua sobrevivência e de sua irmã.",
+    "duracao": "1h 31min"
   },
   {
     "id": "seed-048",
@@ -674,7 +829,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "16/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/pYHypEGMKtFTSQqfWC6IJFeaz1J.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/pYHypEGMKtFTSQqfWC6IJFeaz1J.jpg",
+    "ano": 2023,
+    "sinopse": "Duas irmãs distantes cujo reencontro é interrompido por demônios devoradores de carne que aparecem de repente, levando-as a uma batalha primal pela sobrevivência, enfrentando a versão mais assustadora que se possa imaginar de uma família.",
+    "duracao": "1h 36min"
   },
   {
     "id": "seed-049",
@@ -688,7 +846,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "05/09/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/otNvEdwTLDTWDSnfsliv1LmlrWs.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/otNvEdwTLDTWDSnfsliv1LmlrWs.jpg",
+    "ano": 2026,
+    "sinopse": "Após a perda do marido, uma mulher busca consolo com seus sogros em sua casa isolada. À medida que, um a um, eles são transformados em Deadites — transformando o encontro em uma reunião familiar infernal —, ela descobre que os votos que fez em vida... continuam vivos mesmo após a morte.",
+    "duracao": "1h 57min"
   },
   {
     "id": "seed-050",
@@ -702,7 +863,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "26/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/hO6k34ZNDwWzgcnzFbqYf2Rjg5W.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hO6k34ZNDwWzgcnzFbqYf2Rjg5W.jpg",
+    "ano": 2004,
+    "sinopse": "Na década de 40, o operário Noah Calhoun e a rica Allie estão desesperadamente apaixonados, mas os pais da jovem não aprovam o namoro. Quando Noah vai para a Segunda Guerra Mundial, parece ser o fim do romance. Enquanto isso, Allie se envolve com outro homem. Mas quando Noah retorna para a pequena cidade anos mais tarde, próximo ao casamento de Allie, logo se torna claro que a paixão ainda não acabou.",
+    "duracao": "2h 3min"
   },
   {
     "id": "seed-051",
@@ -716,7 +880,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "13/05/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/1a60KPNTC4JKYphNQveAB37Lyif.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/1a60KPNTC4JKYphNQveAB37Lyif.jpg",
+    "ano": 2016,
+    "sinopse": "Will é um garoto rico e bem-sucedido, até sofrer um grave acidente que o deixa preso a uma cadeira de rodas. Ele está profundamente depressivo e contrata uma garota do campo para cuidar dele. Ela sempre levou uma vida modesta, com dificuldades financeiras e problemas no trabalho, mas está disposta a provar para Will que ainda existem razões para viver.",
+    "duracao": "1h 50min"
   },
   {
     "id": "seed-052",
@@ -730,7 +897,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/4S48ddVZl2KygeNRIRLotyaTlJZ.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/4S48ddVZl2KygeNRIRLotyaTlJZ.jpg",
+    "ano": 1996,
+    "sinopse": "Em Chicago, um arcebispo (Stanley Anderson) assassinado com 78 facadas. O crime choca a opinião pública e tudo indica que o assassino um jovem de 19 anos (Edward Norton), que foi preso com as roupas cobertas de sangue da vítima. No entanto, um ex-promotor (Richard Gere) que se tornou um advogado bem-sucedido se propõe a defendê-lo, sem cobrar honorários, tendo um motivo para isto: adora ser coberto pela mídia, além de ter uma incrível necessidade de vencer.",
+    "duracao": "2h 11min"
   },
   {
     "id": "seed-053",
@@ -744,7 +914,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "07/08/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/h59Go2QUP2duv6vd6f8IiZ8okSt.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/h59Go2QUP2duv6vd6f8IiZ8okSt.jpg",
+    "ano": 2000,
+    "sinopse": "Annie Wilson, uma jovem viúva e mãe de três filhos, ganha a vida prevendo o futuro de outras pessoas, embora o seu próprio futuro tenha se tornado mais nebuloso do que ela pode ver. Ameaçada pelo marido violento de uma cliente e atormentada por visões de uma mulher local desaparecida, Annie se vê envolvida em um emaranhado de mentiras e enganos, no qual seu extraordinário dom pode acabar levando-a à morte.",
+    "duracao": "1h 52min"
   },
   {
     "id": "seed-054",
@@ -758,7 +931,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/en13pIHgNWoVnkVNFdrCFvBVUwS.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/en13pIHgNWoVnkVNFdrCFvBVUwS.jpg",
+    "ano": 2016,
+    "sinopse": "A história de amor entre um casal na faixa dos trinta anos. É a história  de duas pessoas que vivem na mesma época, mas em mundos diferentes.\n\nOh Yun Joo (Han Hyo Joo) é uma cirurgiã cujo pai é um célebre criador de  revista em quadrinho. Um dia, seu pai desaparece e ela corre para seu  ateliê para procurá-lo, e ao invés disso encontra um homem estranho,  Kang Chul (Lee Jong Suk) banhado em sangue. Ela é seqüestrada por ele e  levada a uma dimensão diferente.",
+    "episodios": 16,
+    "temporadas": 1
   },
   {
     "id": "seed-055",
@@ -772,7 +949,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/hiuBB4ZqGbL7uihdVPUahFtg7Zr.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hiuBB4ZqGbL7uihdVPUahFtg7Zr.jpg",
+    "ano": 2026,
+    "sinopse": "Uma menina de 8 anos, filha de um casal que enfrenta problemas conjugais, encara uma entidade sinistra que sai do seu armário e torna-se cada vez mais ameaçadora para a família.",
+    "duracao": "1h 34min"
   },
   {
     "id": "seed-056",
@@ -786,7 +966,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "08/08/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/8kejSfDi4eM9JcjdX1mEbMXDzju.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/8kejSfDi4eM9JcjdX1mEbMXDzju.jpg",
+    "ano": 2019,
+    "sinopse": "Quando um brinquedo antigo é doado a um museu localizado no coração de uma floresta, não demora muito para a funcionária Casey Reynolds acreditar que o palhaço sinistro de dentro da caixa tem vida própria. Enquanto seus colegas morrem um por um, Casey deve descobrir um jeito de colocar fim a essa pesadelo ou acabará se tornando a próxima vítima da maldição do brinquedo.",
+    "duracao": "1h 27min"
   },
   {
     "id": "seed-057",
@@ -800,7 +983,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "08/08/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/uRzhyPrwsfHxSKIvywkKw0Noy6D.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/uRzhyPrwsfHxSKIvywkKw0Noy6D.jpg",
+    "ano": 2022,
+    "sinopse": "Quando uma mulher moribunda abre uma antiga caixa misteriosa, ela entra em um acordo com o demônio dentro dela que curaria sua doença em troca de ajudá-lo a reclamar seis vítimas inocentes.",
+    "duracao": "1h 29min"
   },
   {
     "id": "seed-058",
@@ -814,7 +1000,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "09/08/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/4NBsH4eaDYykvGMObg5r47K3lk0.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/4NBsH4eaDYykvGMObg5r47K3lk0.jpg",
+    "ano": 2024,
+    "sinopse": "Quando um assustador Jack-in-the-Box é descoberto e aberto nas dependências de uma escola exclusiva para meninas, seis corajosas estudantes logo entram em uma luta até o fim contra o demônio libertado.",
+    "duracao": "1h 32min"
   },
   {
     "id": "seed-059",
@@ -828,7 +1017,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/60QTTSHQubpl4C78N6UWmb4TgQP.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/60QTTSHQubpl4C78N6UWmb4TgQP.jpg",
+    "ano": 2016,
+    "sinopse": "Bill Pope é um agente da CIA em meio a uma importante investigação. Ele acaba assassinado por um temível anarquista, deixando seus superiores na agência repletos de dúvidas sobre seu último caso, que envolvia a proteção de uma testemunha. Com a ajuda de um médico, o chefe de Pope transfere todos seus segredos, memórias, sentimentos e habilidades para prisioneiro imprevisível e perigoso. Instável, ele será a única solução da CIA para evitar consequências terríveis para os Estados Unidos e o mundo. Ao mesmo tempo em que tenta seguir sua vida, o criminoso terá que aprender a lidar com novos sentimentos, inclusive um certo carinho pela esposa e pela filha do falecido agente.",
+    "duracao": "1h 53min"
   },
   {
     "id": "seed-060",
@@ -842,7 +1034,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "11/08/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/ttPNKyqXv3kK92tCw4zI7tjOaOn.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/ttPNKyqXv3kK92tCw4zI7tjOaOn.jpg",
+    "ano": 2023,
+    "sinopse": "Uma mãe, seu marido deficiente e sua filha adolescente têm seu cotidiano simples e isolado perturbado quando dois criminosos em fuga tentam se refugiar em sua casa. Mas mal sabem eles dos segredos escondidos nesta casa.",
+    "duracao": "1h 34min"
   },
   {
     "id": "seed-061",
@@ -856,7 +1051,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/qykTIEJQF8cunKD0CKOqab15wns.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/qykTIEJQF8cunKD0CKOqab15wns.jpg",
+    "ano": 2023,
+    "sinopse": "Após uma missão de 10 anos ao lado do herói Himmel e seu grupo, a poderosa maga Frieren derrotou o Rei Demônio e trouxe paz ao reino. Como uma elfa, Frieren tem uma vida de mais de mil anos pela frente. Ela promete retornar para seus amigos e, assim, parte em uma jornada solitária. 50 anos se passam quando Frieren finalmente volta para visitar Himmel e os outros. Embora ela não tenha envelhecido nada, seus amigos têm pouco tempo de vida restante. É então que Frieren testemunha a morte de Himmel, o que a leva a lamentar não ter passado mais tempo junto dele. Com esse arrependimento em seu coração, ela embarca em uma nova jornada com o objetivo de se conectar e conhecer melhor as pessoas. Ao longo dessa viagem, a elfa Frieren encontrará diversas pessoas e viverá incontáveis aventuras emocionantes!",
+    "episodios": 38,
+    "temporadas": 1,
+    "duracaoEpisodio": "25min"
   },
   {
     "id": "seed-062",
@@ -870,7 +1070,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/cZQGStlHJffKR7j6I7r3oY3GtN8.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/cZQGStlHJffKR7j6I7r3oY3GtN8.jpg",
+    "ano": 2017,
+    "sinopse": "Um ano após a existência da vida após a morte ser comprovada cientificamente, milhões de pessoas recorrem ao suicídio para chegar lá. Um homem e uma mulher se apaixonam nesse cenário nada propício ao amor enquanto tentam aceitar as suas próprias tragédias pessoais e descobrir a verdadeira natureza do pós-vida. The Discovery é mais um filme original Netflix, e estreia em 31 de março.",
+    "duracao": "1h 42min"
   },
   {
     "id": "seed-063",
@@ -884,7 +1087,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "12/09/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/r8IqmVSFxk5NSDToMDr6lP2UyrO.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/r8IqmVSFxk5NSDToMDr6lP2UyrO.jpg",
+    "ano": 2014,
+    "sinopse": "Jesse começa a experienciar fenômenos perturbadores e inexplicáveis após a morte de sua vizinha. Ele descobre que está possuído por uma entidade demoníaca. É apenas uma questão de tempo até que esteja completamente sob o controle dessa força maligna.",
+    "duracao": "1h 41min"
   },
   {
     "id": "seed-064",
@@ -898,7 +1104,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "07/09/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/bT7tG3tZIYmAy43VT5zRxYnk25r.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/bT7tG3tZIYmAy43VT5zRxYnk25r.jpg",
+    "ano": 2021,
+    "sinopse": "Um escritor de webtoon de terror viaja para um prédio de apartamentos em ruínas em busca de ideias. O zelador do prédio conta a ele sobre vários eventos estranhos que aconteceram ao longo da história do prédio.",
+    "duracao": "1h 47min"
   },
   {
     "id": "seed-065",
@@ -940,7 +1149,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/vORXihb6o0UvzHZfikBSD7H13Qk.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/vORXihb6o0UvzHZfikBSD7H13Qk.jpg",
+    "ano": 2019,
+    "sinopse": "De volta à cidade natal, uma famosa escritora de livros de terror descobre que o espírito que atormenta seus sonhos está provocando o caos no mundo real.",
+    "episodios": 8,
+    "temporadas": 1,
+    "duracaoEpisodio": "52min"
   },
   {
     "id": "seed-068",
@@ -954,7 +1168,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/pxtqoLHy5m54XnkCcejXfsHnqaa.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/pxtqoLHy5m54XnkCcejXfsHnqaa.jpg",
+    "ano": 2023,
+    "sinopse": "Ha Eun Gyeol é um artista do rock em ascensão que ainda estava no ensino médio em 2023 quando se deparou com uma loja de música mágica que o fez voltar no tempo para o ano de 1995. Lá, ele se depara com seu pai, Ha Lee Chan, que ainda está no ensino médio. As coisas começam a ficar ainda mais estranhas quando ele descobre que Lee Chan está apaixonado pela fria violoncelista Se Kyeong e não pela sua mãe atual, Cheong Ah. Em uma tentativa de consertar as coisas, Eun Gyeol precisará entrar para a banda liderada por seu pai e tramar um plano para unir seus futuros pais e ainda voltar à sua vida moderna.",
+    "episodios": 16,
+    "temporadas": 1,
+    "duracaoEpisodio": "1h 4min"
   },
   {
     "id": "seed-069",
@@ -968,7 +1187,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/iIAIlKKk0r0GCFeDo2SNFzW8sbS.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/iIAIlKKk0r0GCFeDo2SNFzW8sbS.jpg",
+    "ano": 2019,
+    "sinopse": "A repentina mudança no comportamento do jovem Miles (Jackson Robert Scott), faz Sarah (Taylor Schilling) suspeitar que algo maligno está agindo sobre seu filho e controlando suas ações. Com um crescente terror tomando conta de sua família, ela se vê entre o medo e a razão à medida em que tenta descobrir o que há de errado com ele.",
+    "duracao": "1h 33min"
   },
   {
     "id": "seed-070",
@@ -982,7 +1204,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/mWO3R4i6DJa0Qb0dX3LBRCUzSd2.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/mWO3R4i6DJa0Qb0dX3LBRCUzSd2.jpg",
+    "ano": 2014,
+    "sinopse": "Dia após dia, Christine Lucas desperta sem se lembrar de absolutamente nada que aconteceu em sua vida nos últimos 20 anos. Isto acontece devido a um acidente sofrido uma década atrás, que fez com que seu cérebro não consiga reter as informações recebidas ao longo do dia. Com isso, cabe ao seu marido Ben a tarefa de relembrá-la de sua vida, através de um mural de fotos e detalhes do passado. Além disto, ela passa por uma terapia sigilosa com o dr. Nasch, que procura incitá-la a ter lembranças sobre o que aconteceu. Só que, aos poucos, ela percebe que nem tudo é o que parece ser.",
+    "duracao": "1h 32min"
   },
   {
     "id": "seed-071",
@@ -996,7 +1221,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/rVU4tDYu8d8w9T5qsBqHNXEGOd7.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/rVU4tDYu8d8w9T5qsBqHNXEGOd7.jpg",
+    "ano": 2018,
+    "sinopse": "Após uma jovem de 16 anos desaparecer, seu pai David Kim pede ajuda às autoridades locais. Sem sucesso, após 37 horas, David decide invadir o computador de sua filha para procurar pistas que possam levar ao seu paradeiro.",
+    "duracao": "1h 42min"
   },
   {
     "id": "seed-072",
@@ -1010,7 +1238,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/5958Nt4QX6aRSUdQnvNw8wqjTJQ.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/5958Nt4QX6aRSUdQnvNw8wqjTJQ.jpg",
+    "ano": 2005,
+    "sinopse": "Daqui a 400 anos no futuro, uma doença dizimou grande parte da população da Terra. A cidade de Bregna é povoada por sobreviventes e também por cientistas, que comandam o local. Lá também existe um grupo de rebeldes liderado por Handler (Frances McDormand) e que conta com a participação da justiceira Aeon Flux (Charlize Theron), que é enviada a uma missão em meio aos cientistas. É quando ela descobre os segredos guardados da atual realidade do planeta.",
+    "duracao": "1h 32min"
   },
   {
     "id": "seed-073",
@@ -1024,7 +1255,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/4pGy7QC1vEgALDVv2L1HNIEgd1N.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/4pGy7QC1vEgALDVv2L1HNIEgd1N.jpg",
+    "ano": 2022,
+    "sinopse": "Dongsoo leva uma vida solitária, passando seu tempo postando músicas na internet. Sua vida pacata é interrompida quando ele é sequestrado por um caçador de órgãos, que remove um de seus olhos. Pouco tempo depois, Dongsoo percebe que está compartilhando a mesma visão com a pessoa que recebeu seu olho. Através desta conexão, ele percebe que quem recebeu seu olho é um serial killer, e começa a ir atrás deste assassino para pegar seu olho de volta.",
+    "episodios": 6,
+    "temporadas": 1,
+    "duracaoEpisodio": "46min"
   },
   {
     "id": "seed-074",
@@ -1052,7 +1288,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/29QY0eScq4chCvZNBx3BIxNdbml.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/29QY0eScq4chCvZNBx3BIxNdbml.jpg",
+    "ano": 2026,
+    "sinopse": "Lembra de BUDDY, o unicórnio laranja vibrante e estrela daquele clássico programa de televisão infantil que levava alegria e lições de vida para a sala de estar? Dentro do mundo colorido de It's Buddy!, um grupo de crianças passa os dias cantando, dançando e ajudando Buddy a espalhar felicidade. Mas, quando uma das crianças se recusa a participar da brincadeira, Buddy não fica nada satisfeito, e rachaduras começam a surgir nesse mundo aparentemente perfeito.",
+    "duracao": "1h 35min"
   },
   {
     "id": "seed-076",
@@ -1066,7 +1305,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/yOxuLkzG7TTUITEZm6kivuHmIiR.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/yOxuLkzG7TTUITEZm6kivuHmIiR.jpg",
+    "ano": 2016,
+    "sinopse": "Durante as férias, Ned (Bryan Cranston) um pai superprotetor e sua família visitam a filha na Universidade de Stanford, onde ele encontra seu maior pesadelo: o bem-intencionado, mas socialmente desajeitado namorado de sua filha, um bilionário do Vale do Silício, Laird (James Franco). O certinho Ned acha que Laird, que não tem absolutamente nenhum filtro, é um par extremamente inadequado para sua filha. A rivalidade e o nível de pânico de Ned se intensificam quando ele se encontra cada vez mais fora de sintonia no glamoroso centro de alta tecnologia, e descobre que Laird está prestes a pedir sua filha em casamento.",
+    "duracao": "1h 51min"
   },
   {
     "id": "seed-077",
@@ -1080,7 +1322,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/59lsjEWn0eWbOF6lBnob8cogdGx.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/59lsjEWn0eWbOF6lBnob8cogdGx.jpg",
+    "ano": 2022,
+    "sinopse": "Com um elenco estelar, esta série antológica tece oito contos feministas sombriamente cômicos que tomam abordagens inesperadas para assuntos como papéis de gênero, autonomia e identidade.",
+    "episodios": 8,
+    "temporadas": 1
   },
   {
     "id": "seed-078",
@@ -1094,7 +1340,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/6UDohjhxprSjsnZfqbbpuwxDPSS.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/6UDohjhxprSjsnZfqbbpuwxDPSS.jpg",
+    "ano": 2019,
+    "sinopse": "Uma mulher é excluída pelos agentes esportivos masculinos em sua profissão, mas ganha uma vantagem inesperada para contratar a próxima estrela da NBA quando desenvolve a capacidade de ouvir os pensamentos dos homens.",
+    "duracao": "1h 57min"
   },
   {
     "id": "seed-079",
@@ -1108,7 +1357,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/eZX2GyAJt5k0bL4OJbZGDvvxESD.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/eZX2GyAJt5k0bL4OJbZGDvvxESD.jpg",
+    "ano": 2026,
+    "sinopse": "Após décadas de falhas catastróficas com os produtos ACME em sua caçada ao Papa-Léguas, Wile E. Coyote decide que é hora de buscar justiça e processar a corporação. Ao lado de um advogado azarado, Coyote trava uma batalha jurídica épica contra o impiedoso CEO da companhia. Enquanto enfrentam o sistema, a dupla desenvolve uma amizade improvável e luta para provar que a culpa de tantos desastres nunca foi do instinto, mas sim de defeitos de fabricação.",
+    "duracao": "1h 42min"
   },
   {
     "id": "seed-080",
@@ -1122,7 +1374,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "09/09/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/gB7LZHirRX8VbDixkmk32uXxZSN.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/gB7LZHirRX8VbDixkmk32uXxZSN.jpg",
+    "ano": 2013,
+    "sinopse": "Esta comédia dramática apresenta um escritor de sucesso que se torna cada vez mais obcecado por sua ex-esposa, a ponto de criar problemas em sua nova família.",
+    "duracao": "1h 37min"
   },
   {
     "id": "seed-081",
@@ -1136,7 +1391,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/oEAOkiw6EvwLNcNWTEmp4uDfVLY.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/oEAOkiw6EvwLNcNWTEmp4uDfVLY.jpg",
+    "ano": 2025,
+    "sinopse": "O casal suburbano Caitlin e Miguel Morales contrata a aparentemente doce Polly para cuidar de seu bebê recém-nascido. Mas os verdadeiros motivos de Polly têm pouco a ver com cantar canções de ninar — para o horror do casal.",
+    "duracao": "1h 45min"
   },
   {
     "id": "seed-082",
@@ -1150,7 +1408,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/agMg4I4EFMYlEmgnWSHkd8vM2sI.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/agMg4I4EFMYlEmgnWSHkd8vM2sI.jpg",
+    "ano": 2024,
+    "sinopse": "Quando nova, Sita acaba presenciando a morte de seus pais em um ato religioso extremo. Após isso, a mesma se torna desiludida com a religião. Assim, passa sua vida alimentando obsessão de encontrar a pessoa mais maligna que puder para, quando a mesma morrer, enterrar-se junto a ela e provar que a religião e as punições pós-morte não existem. Mas isso acaba culminando em consequências macabras.",
+    "duracao": "1h 57min"
   },
   {
     "id": "seed-083",
@@ -1164,7 +1425,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/WzFHnJY44uDERER0xi1jOdoafT.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/WzFHnJY44uDERER0xi1jOdoafT.jpg",
+    "ano": 2017,
+    "sinopse": "Um caçador de vampiros luta para salvar uma cidade sitiada por um exército de criaturas controladas pelo próprio Drácula.",
+    "episodios": 32,
+    "temporadas": 4
   },
   {
     "id": "seed-084",
@@ -1178,7 +1443,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/bMOKAjTU1TNUjRSF7icldbii06u.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/bMOKAjTU1TNUjRSF7icldbii06u.jpg",
+    "ano": 2016,
+    "sinopse": "Mitsuha é a filha do prefeito de uma pequena cidade, mas sonha em tentar a sorte em Tóquio. Taki trabalha em um restaurante em Tóquio e deseja largar o seu emprego. Os dois não se conhecem, mas estão conectados pelas imagens de seus sonhos.",
+    "duracao": "1h 46min"
   },
   {
     "id": "seed-085",
@@ -1192,7 +1460,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/mMEg9i73VGtsQ0amvj6Jsow3nct.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/mMEg9i73VGtsQ0amvj6Jsow3nct.jpg",
+    "ano": 2023,
+    "sinopse": "Daryl Dixon chega à costa da França e luta para entender como chegou lá e por quê. A série acompanha a sua jornada por uma França quebrada, mas resiliente, enquanto ele tenta encontrar um caminho de volta para casa. As conexões que ele forma no caminho, no entanto, complicam os seus planos.",
+    "episodios": 20,
+    "temporadas": 4
   },
   {
     "id": "seed-086",
@@ -1206,7 +1478,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/5HH7LJwffzXi1D2OV2YuE5TZjOB.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/5HH7LJwffzXi1D2OV2YuE5TZjOB.jpg",
+    "ano": 2025,
+    "sinopse": "Mira, a twelve-year-old girl, loves to make arts of recycled trash and spends hours together with her best friends Naja and Louis. One day everything changes when Naja becomes best friends with the new cool girl in class. Suddenly Mira feels left out and starts to wonder if she can stay true to herself, when everything and everyone around her seem to be changing. Should she skip her upcoming arts exhibition and instead try to be more like the other girls in class, talking about love and falling in love? Growing up can be a challenge sometimes…",
+    "sinopseIdioma": "en",
+    "duracao": "1h 25min"
   },
   {
     "id": "seed-087",
@@ -1220,7 +1496,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "3",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/k13tASemEhEDMV089QOlImesdBq.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/k13tASemEhEDMV089QOlImesdBq.jpg",
+    "ano": 2011,
+    "sinopse": "Eva nunca quis ser mãe, mas põe suas ambições profissionais de lado para dar a luz à Kevin. A relação entre os dois, porém, é muito complicada desde o começo. Quando Kevin chega aos 15 anos toma uma atitude irracional e imperdoável, cometendo um assassinato em massa em sua escola.",
+    "duracao": "1h 52min"
   },
   {
     "id": "seed-088",
@@ -1234,7 +1513,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "12/11/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/oxZX9s92Xr5f7mnFCGyEsB5mCOb.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/oxZX9s92Xr5f7mnFCGyEsB5mCOb.jpg",
+    "ano": 2002,
+    "sinopse": "Uma equipe de comando militar composta por civis deve lutar contra mortos-vivos carnívoros, cães mutantes e defesas mortíferas de um super computador, antes que um vírus solto consuma a humanidade, nesta adaptação do sucesso da série de vídeo-games!",
+    "duracao": "1h 40min"
   },
   {
     "id": "seed-089",
@@ -1248,7 +1530,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/hx84Fg4I35nkxtH69e9aOmUVtdR.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/hx84Fg4I35nkxtH69e9aOmUVtdR.jpg",
+    "ano": 2024,
+    "sinopse": "O único familiar vivo de Jian, seu tio, morre repentinamente. Só então ela descobre que ele tinha uma loja suspeita. Quem era o tio dela, e que tipo de loja ele gerenciava? Antes que Jian possa entender o que está acontecendo, ela é atacada por homens desconhecidos que estão atrás dos produtos do tio. Agora que está sozinha, Jian vai conseguir sobreviver?",
+    "episodios": 16,
+    "temporadas": 2
   },
   {
     "id": "seed-090",
@@ -1262,7 +1548,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/578tlvbrpFwc959bQTT93W2RYA.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/578tlvbrpFwc959bQTT93W2RYA.jpg",
+    "ano": 2005,
+    "sinopse": "No ano de 2030, Ted Mosby, um arquiteto, decide explicar a seus filhos a história de como ele conheceu a mãe deles.",
+    "episodios": 208,
+    "temporadas": 9
   },
   {
     "id": "seed-091",
@@ -1276,7 +1566,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "10000",
     "plataforma": "RT",
     "data": "28/11/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/k42rlc5drUiSl9s8lqeM9dLjHQw.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/k42rlc5drUiSl9s8lqeM9dLjHQw.jpg",
+    "ano": 2025,
+    "sinopse": "Em Jeju, a união entre uma jovem ousada e um rapaz esforçado se transforma em uma história de obstáculos e triunfos, provando que o amor pode perdurar por gerações.",
+    "episodios": 16,
+    "temporadas": 1
   },
   {
     "id": "seed-092",
@@ -1290,7 +1584,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/wZzVkdnc0kw20lSJc13ZmgTPah3.jpg",
+    "ano": 2010,
+    "sinopse": "O bandido mais procurado do reino, Flynn Rider, se esconde em uma torre e imediatamente se torna prisioneiro de Rapunzel, residente de longa data do local. Dona de cabelos dourados mágicos com 21 metros de comprimento, ela está trancada há anos e quer, desesperadamente, a liberdade. A adolescente determinada faz um acordo com o rapaz, e, juntos, partem para uma aventura emocionante.",
+    "duracao": "1h 41min"
   },
   {
     "id": "seed-093",
@@ -1304,7 +1601,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/9lL4etMuaZnqlSzkf0zEm3gbvlR.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/9lL4etMuaZnqlSzkf0zEm3gbvlR.jpg",
+    "ano": 2019,
+    "sinopse": "Aprofundando-se nas histórias de fundo e no contexto das pessoas e eventos dos evangelhos, a Primeira Temporada do projeto de mídia de maior financiamento coletivo pelo público de todos os tempos apresenta pessoas como Simão Pedro, Nicodemos, Maria Madalena, Mateus e, claro, Jesus de uma forma nunca antes vista em filme.",
+    "episodios": 47,
+    "temporadas": 7,
+    "duracaoEpisodio": "1h"
   },
   {
     "id": "seed-094",
@@ -1318,7 +1620,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "12/11/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/sOUWRai0215iUSMackrZx3Y1j05.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/sOUWRai0215iUSMackrZx3Y1j05.jpg",
+    "ano": 2021,
+    "sinopse": "Inspirado pelas aventuras de Arsène Lupin, o ladrão gentil Assane Diop quer se vingar de uma família rica por uma injustiça cometida contra o pai dele.",
+    "episodios": 25,
+    "temporadas": 3
   },
   {
     "id": "seed-095",
@@ -1332,7 +1638,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/k7RpV5js6iSk04DSyKSGY6ej6tA.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/k7RpV5js6iSk04DSyKSGY6ej6tA.jpg",
+    "sinopse": "Navier dedicou sua vida a governar o Império Oriental ao lado de seu marido e amigo de infância, Sovieshu. Mas quando ele se apaixona por sua concubina e exige o divórcio, Navier choca o império com sua resposta. Ela aceita e pede para se casar novamente com Heinrey, um príncipe do Império Ocidental. Agora, a imperatriz destituída luta para recuperar seu futuro e virar o jogo contra aqueles que a deixaram de lado!",
+    "episodios": 1,
+    "temporadas": 1
   },
   {
     "id": "seed-096",
@@ -1360,7 +1669,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "RT",
     "data": "31/10/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/diXtQic9EzM3HRpvA0PfL32kkJ0.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/diXtQic9EzM3HRpvA0PfL32kkJ0.jpg",
+    "ano": 2013,
+    "sinopse": "A saga de um homem de Deus, íntegro e indulgente, que após ser vendido como escravo pelos irmãos é levado para o Egito, onde é injustiçado, caluniado, preso e humilhado. Apesar disso, a vida de José é um exemplo de pureza, paciência, amor e perdão.",
+    "episodios": 38,
+    "temporadas": 1,
+    "duracaoEpisodio": "1h"
   },
   {
     "id": "seed-098",
@@ -1374,7 +1688,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/6vYIqxLrkfpkBDqA8ztw0xMxcfE.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/6vYIqxLrkfpkBDqA8ztw0xMxcfE.jpg",
+    "ano": 2024,
+    "sinopse": "A Rainha da Pérsia cativa o telespectador com sua excepcional mistura de mistério, romance e ação, que se desenrola não apenas nos corredores palacianos, mas também, surpreendentemente, nos campos de batalha. A série nos transporta para os tempos antigos da Bíblia, onde a vida de uma jovem judia, Hadassah, também conhecida como Ester, se entrelaça com o futuro de uma nação inteira.",
+    "episodios": 34,
+    "temporadas": 1
   },
   {
     "id": "seed-099",
@@ -1388,7 +1706,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/uFNHrunRIlyzRlRS7c9InUVgFDa.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/uFNHrunRIlyzRlRS7c9InUVgFDa.jpg",
+    "ano": 2023,
+    "sinopse": "Dois jovens boxeadores unem forças para enfrentar inimigos impiedosos com sede de sangue, arriscando as próprias vidas para fazer justiça e proteger as pessoas que amam.",
+    "episodios": 15,
+    "temporadas": 2,
+    "duracaoEpisodio": "1h 1min"
   },
   {
     "id": "seed-100",
@@ -1402,7 +1725,10 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/qNrL1DAHxLA5Bh5sc2xMWJ1pHa8.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/qNrL1DAHxLA5Bh5sc2xMWJ1pHa8.jpg",
+    "ano": 2019,
+    "sinopse": "John Smith, um menino de 14 anos, passeava com a família em uma manhã de inverno no Lago St Louis, no Missouri, quando, acidentalmente, sofreu uma queda e se afogou. Chegando ao hospital, John foi considerado morto por mais de 60 minutos até que sua mãe, Joyce Smith, juntou todas as suas forças e pediu a Deus para que seu filho sobrevivesse. Sua prece poderosa foi responsável por um milagre inédito.",
+    "duracao": "1h 56min"
   },
   {
     "id": "seed-101",
@@ -1416,7 +1742,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/opMEH9JLmkYumUTJib321REvezr.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/opMEH9JLmkYumUTJib321REvezr.jpg",
+    "ano": 2021,
+    "sinopse": "Aos 8 anos de idade, Park Joo-Hyung foi para Itália depois de ter sido adotado. É agora adulto e tem o nome de Vincenzo Cassano. É advogado, que trabalha para a Máfia como consultor. Por causa de uma guerra entre grupos mafiosos, ele voa para a Coreia do Sul. Na Coreia, ele envolve-se com a advogada Hong Cha-Young. Ela é o tipo de advogado que fará tudo para ganhar um caso.",
+    "episodios": 20,
+    "temporadas": 1
   },
   {
     "id": "seed-102",
@@ -1430,7 +1760,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/1HwVxA00kJvrY1wufdk43mVAFXi.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/1HwVxA00kJvrY1wufdk43mVAFXi.jpg",
+    "ano": 2026,
+    "sinopse": "Follows the biblical King David through his journey marked by courage, violence, passion, failure, and redemption.",
+    "sinopseIdioma": "en",
+    "episodios": 4,
+    "temporadas": 1
   },
   {
     "id": "seed-103",
@@ -1444,7 +1779,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/fqjA7j8R5xDVuU5Lg8zuG3s6smV.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/fqjA7j8R5xDVuU5Lg8zuG3s6smV.jpg",
+    "ano": 2016,
+    "sinopse": "Kim Je-Ha (Ji Chang-Wook) é um ex-soldado para aluguel. Ele também é  chamado K2. Ele é contratado como guarda-costas por Choi Yoo-Jin (Song  Yoon-A). Choi Yoo-Jin é a esposa de um aspirante a presidente e a filha  de uma família chaebol. Enquanto isso, Go Anna ( Im Yoon Ah ) é a filha  secreta do candidato presidencial. Ela também é uma reclusa.",
+    "episodios": 16,
+    "temporadas": 1,
+    "duracaoEpisodio": "1h"
   },
   {
     "id": "seed-104",
@@ -1458,7 +1798,12 @@ window.CINEMAPG_SEED = [
     "notaGaru": "",
     "plataforma": "",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/blL4dpmy2Vc65VtnJwlEX7w0uEf.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/blL4dpmy2Vc65VtnJwlEX7w0uEf.jpg",
+    "ano": 2020,
+    "sinopse": "De dia, trabalham num restaurante. À noite, são caçadores de demônios. Eles usam seus poderes especiais para perseguir espíritos malignos que atacam os humanos.",
+    "episodios": 28,
+    "temporadas": 2,
+    "duracaoEpisodio": "1h 4min"
   },
   {
     "id": "seed-105",
@@ -1472,6 +1817,11 @@ window.CINEMAPG_SEED = [
     "notaGaru": "5",
     "plataforma": "",
     "data": "30/12/2026",
-    "poster": "https://image.tmdb.org/t/p/w500/9YcNx1dnNkZ3PZzrMqc52WjCEcw.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/9YcNx1dnNkZ3PZzrMqc52WjCEcw.jpg",
+    "ano": 2018,
+    "sinopse": "Mikami Satoru, funcionário de uma megacorporação, é apunhalado por um assassino nas ruas e renasce num mundo paralelo... Mas ele renasce como um slime! Jogado neste novo mundo com o nome Rimuru, ele assume a missão de criar um mundo que seja acolhedor para todas as raças.",
+    "episodios": 96,
+    "temporadas": 4,
+    "duracaoEpisodio": "24min"
   }
 ];
