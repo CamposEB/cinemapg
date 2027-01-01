@@ -12,9 +12,9 @@ function carregar() {
   try {
     const salvo = JSON.parse(localStorage.getItem(KEY) || "null");
     if (Array.isArray(salvo)) {
-      /* completa pôsteres novos da base em quem já tinha dados salvos no aparelho */
+      /* pôster da base vence o salvo, para correções chegarem a quem já abriu */
       const posterSeed = new Map(seed.map((i) => [i.id, i.poster]));
-      return salvo.map((i) => (i.poster ? i : { ...i, poster: posterSeed.get(i.id) || "" }));
+      return salvo.map((i) => ({ ...i, poster: posterSeed.get(i.id) || i.poster || "" }));
     }
   } catch (e) { /* usa a base inicial */ }
   return seed.slice();

@@ -1430,7 +1430,7 @@ window.CINEMAPG_SEED = [
     "notaGaru": "4",
     "plataforma": "RT",
     "data": "",
-    "poster": "https://image.tmdb.org/t/p/w500/5sWqEJSGfLq6ssXFexDAB5PdopR.jpg"
+    "poster": "https://image.tmdb.org/t/p/w500/1HwVxA00kJvrY1wufdk43mVAFXi.jpg"
   },
   {
     "id": "seed-103",
